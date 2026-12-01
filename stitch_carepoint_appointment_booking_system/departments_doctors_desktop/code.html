@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint — Departments &amp; Doctors (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#E8EDF5',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F5F7FB',
+        'border-subtle': '#E2E8F0',
+        'navy': '#0F1E3D',
+        'slate-muted': '#5B6B8C',
+        'cobalt': '#1B4EE3',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#EEF3FF',
+        'event-lavender': '#F3EEFF',
+        'event-lavender-border': '#D4C4FC',
+        'event-lavender-text': '#4A2C91',
+        'event-mint': '#ECFDF3',
+        'event-mint-border': '#A6F4C5',
+        'event-mint-text': '#065F46',
+        'event-sky': '#EFF6FF',
+        'event-sky-border': '#BFDBFE',
+        'event-sky-text': '#1E40AF',
+        'event-amber': '#FFFBEB',
+        'event-amber-border': '#FDE68A',
+        'event-amber-text': '#92400E',
+        'event-rose': '#FFF1F2',
+        'event-rose-border': '#FECDD3',
+        'event-rose-text': '#9F1239',
+        'light-primary': '#1B4EE3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF3FF',
+        'light-on-primary-container': '#002584',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE1FF',
+        'light-on-secondary-container': '#1B2B68',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E8EDF5',
+        'light-on-background': '#0F1E3D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F1E3D',
+        'light-surface-variant': '#F5F7FB',
+        'light-on-surface-variant': '#5B6B8C',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E8EDF5',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-bg text-navy font-body min-h-[1024px] p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="max-w-[1240px] mx-auto bg-surface-card rounded-xl border border-border-subtle shadow-lg shadow-navy/5 p-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Shared Desktop App Shell Header -->
+    <header class="flex items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-border-subtle">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-lg bg-cobalt-soft flex items-center justify-center text-cobalt" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="5.5" r="2.2"></circle><circle cx="17.6" cy="8.7" r="2.2"></circle><circle cx="17.6" cy="15.3" r="2.2"></circle>
+            <circle cx="12" cy="18.5" r="2.2"></circle><circle cx="6.4" cy="15.3" r="2.2"></circle><circle cx="6.4" cy="8.7" r="2.2"></circle>
+          </svg>
+        </div>
+        <span class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">CarePoint</span>
+      </div>
+
+      <nav aria-label="Patient portal" class="flex items-center gap-gutter-xs bg-surface-subtle p-1 rounded-full border border-border-subtle">
+        <a href="#departments" aria-current="page" class="px-gutter-lg py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-body text-label-lg">
+          <span data-design-text-token="label-lg">Departments</span>
+        </a>
+        <a href="#appointments" class="px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg text-slate-muted hover:text-navy transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Appointments</span>
+        </a>
+        <a href="#prescriptions" class="px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg text-slate-muted hover:text-navy transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Prescriptions</span>
+        </a>
+        <a href="#family" class="px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg text-slate-muted hover:text-navy transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Family</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative w-9 h-9 rounded-full bg-surface-card border border-border-subtle text-slate-muted hover:text-navy flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-border-subtle">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRcVYqhJdNGpsUQRS5CwDg1JGhdwTnZK0ZGH7BRRgW95FouBfgXNFtkmLANbcuHuxnlCaFyAjV9YTQ66MchRPmtjS0gnmTeiH6Qg290l27VN1jYw99Mv6_rMcEz_K69mZCOMXTITEn4yWwExN0vPSgQrjxRI7PoD_k3jZaJ7IBGH4yy33LdOhYoFc53yxiKAFX0g6o5dXjsdtGKMG-k-e4fASJVUgnNdOpA2aXf0avCtrbG6hqXkvSjSmg" alt="Maya Patel" class="w-9 h-9 rounded-full object-cover border border-border-subtle">
+          <div class="hidden xl:flex flex-col">
+            <span class="font-body text-label-md text-navy" data-design-text-token="label-md">Maya Patel</span>
+            <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Family account</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Title & Search -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+      <div>
+        <h1 class="font-headline text-headline-lg text-navy" data-design-text-token="headline-lg">Departments &amp; specialists</h1>
+        <p class="font-body text-body-md text-slate-muted" data-design-text-token="body-md">Select a department to browse doctors and view live appointment slots.</p>
+      </div>
+      <label class="relative flex items-center w-full max-w-sm">
+        <span class="material-symbols-outlined absolute left-gutter-md text-slate-muted text-[20px]" aria-hidden="true">search</span>
+        <input type="search" placeholder="Search department, doctor, or clinic" class="w-full rounded-full border border-border-subtle bg-surface-subtle pl-10 pr-gutter-lg py-gutter-sm font-body text-body-md text-navy placeholder:text-slate-muted focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 focus:outline-none">
+      </label>
+    </div>
+
+    <!-- 6 Department Cards -->
+    <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+      <button type="button" class="text-left p-gutter-md rounded-lg bg-surface-card border border-border-subtle flex flex-col gap-gutter-xs hover:border-cobalt">
+        <span class="material-symbols-outlined text-[22px] text-cobalt" aria-hidden="true">stethoscope</span>
+        <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">General Medicine</span>
+        <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">8 doctors</span>
+      </button>
+      <button type="button" aria-pressed="true" class="text-left p-gutter-md rounded-lg bg-cobalt-soft border-2 border-cobalt flex flex-col gap-gutter-xs">
+        <span class="material-symbols-outlined text-[22px] text-cobalt" aria-hidden="true">child_care</span>
+        <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">Pediatrics</span>
+        <span class="font-body text-body-sm text-cobalt" data-design-text-token="body-sm">6 doctors · Selected</span>
+      </button>
+      <button type="button" class="text-left p-gutter-md rounded-lg bg-surface-card border border-border-subtle flex flex-col gap-gutter-xs hover:border-cobalt">
+        <span class="material-symbols-outlined text-[22px] text-cobalt" aria-hidden="true">dermatology</span>
+        <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">Dermatology</span>
+        <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">5 doctors</span>
+      </button>
+      <button type="button" class="text-left p-gutter-md rounded-lg bg-surface-card border border-border-subtle flex flex-col gap-gutter-xs hover:border-cobalt">
+        <span class="material-symbols-outlined text-[22px] text-cobalt" aria-hidden="true">cardiology</span>
+        <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">Cardiology</span>
+        <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">4 doctors</span>
+      </button>
+      <button type="button" class="text-left p-gutter-md rounded-lg bg-surface-card border border-border-subtle flex flex-col gap-gutter-xs hover:border-cobalt">
+        <span class="material-symbols-outlined text-[22px] text-cobalt" aria-hidden="true">orthopedics</span>
+        <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">Orthopedics</span>
+        <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">5 doctors</span>
+      </button>
+      <button type="button" class="text-left p-gutter-md rounded-lg bg-surface-card border border-border-subtle flex flex-col gap-gutter-xs hover:border-cobalt">
+        <span class="material-symbols-outlined text-[22px] text-cobalt" aria-hidden="true">hearing</span>
+        <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">ENT</span>
+        <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">4 doctors</span>
+      </button>
+    </section>
+
+    <!-- Doctors Grid for Pediatrics -->
+    <section class="flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">Pediatrics specialists</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrATa-gBb9hlHiRivcX0Qig-SiWIMmoCB28YoesT48W8MEcYbULa_y3QR1W3vhLGK7YP3u-tlTtpkZW7fx2padyPy-Uj7CJcmvW8S9yNO4QT1S6aPM0r4mdJupEb358ECXWoC3tu-Z86OkhLuLIsE2sZrZ_ZEiCy63o2bOCpcIO3r5Khtin0ojEa0OGg2zhXKUODUw7OXPM1Hpph3bt4fYC1rZRXh_Eouisp06R6JYAqtAZoLY64fDji0GbP_rH3" alt="Dr. Emily Chen" class="w-14 h-14 rounded-full object-cover border border-border-subtle">
+              <div>
+                <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Dr. Emily Chen</h3>
+                <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Pediatrics · MD</p>
+              </div>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Oakridge Children&#39;s Clinic · Suite 204</p>
+              <span class="self-start px-gutter-sm py-0.5 rounded-full bg-event-mint border border-event-mint-border text-event-mint-text font-body text-label-sm tabular-nums" data-design-text-token="label-sm">Next: Wed, Dec 2 · 10:30 AM</span>
+            </div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-border-subtle">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-body text-label-md hover:bg-light-on-primary-container">
+              <span data-design-text-token="label-md">View availability</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3r96AHYu6MNx50962huQP7KVY3SVMGs6eesyGDhZ5WkSYw7Lxe00AL4VvuUbbCOnY7Eux7rIRDk62v341Ufke7JQCJ2k2lKOlvVp45Tbsmji2jKZrv68RTxiowlxAfzAsbwyeCDcxBlhzd7U7CS-RV4BCGpBtooYzULI0XwV2QmfDcJm3xT78XLMWNktWA3ko0I4YaUBI49on3oq9jODW2qUHCruebACGkn9bhTBb4hs7mN86bYQqPAnA_fc8_UGx" alt="Dr. Sarah Jenkins" class="w-14 h-14 rounded-full object-cover border border-border-subtle">
+              <div>
+                <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Dr. Sarah Jenkins</h3>
+                <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Pediatrics · MD</p>
+              </div>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Bayside Medical Center · Floor 2</p>
+              <span class="self-start px-gutter-sm py-0.5 rounded-full bg-event-sky border border-event-sky-border text-event-sky-text font-body text-label-sm tabular-nums" data-design-text-token="label-sm">Next: Thu, Dec 3 · 09:30 AM</span>
+            </div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-border-subtle">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-body text-label-md hover:bg-light-on-primary-container">
+              <span data-design-text-token="label-md">View availability</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmHw3Ij64cAibp8hONhhATJD9oa57LDx3KREoyxScYqrrEPVWyid8FED8dTCRK2dpCVy0YVFzxfGeHkf5i9MTFGS_6u1tghY-diA3brTWat7HrmQ67H-1cdQ8uT0glGJSvl_ct1ciMaMukSMldCZVN2qaWAnvetJXl5Yb92g4ocV4hnLBuWap70u-2LNEulPig7rkP9zrdmEJ6R4WAeRxxWCOBz6Fo3GJv8FqQ0QjEajrgFBXtf_3Z7Lb5zPDe" alt="Dr. Robert Kim" class="w-14 h-14 rounded-full object-cover border border-border-subtle">
+              <div>
+                <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Dr. Robert Kim</h3>
+                <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Pediatric ENT · MD</p>
+              </div>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Oakridge Children&#39;s Clinic · Suite 108</p>
+              <span class="self-start px-gutter-sm py-0.5 rounded-full bg-event-sky border border-event-sky-border text-event-sky-text font-body text-label-sm tabular-nums" data-design-text-token="label-sm">Next: Fri, Dec 4 · 11:00 AM</span>
+            </div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-border-subtle">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-body text-label-md hover:bg-light-on-primary-container">
+              <span data-design-text-token="label-md">View availability</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+  </div>
+
+
+
+</body></html>

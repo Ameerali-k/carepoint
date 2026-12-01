@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint — Appointments Agenda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#E8EDF5',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F5F7FB',
+        'border-subtle': '#E2E8F0',
+        'navy': '#0F1E3D',
+        'slate-muted': '#5B6B8C',
+        'cobalt': '#1B4EE3',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#EEF3FF',
+        'event-lavender': '#F3EEFF',
+        'event-lavender-border': '#D4C4FC',
+        'event-lavender-text': '#4A2C91',
+        'event-mint': '#ECFDF3',
+        'event-mint-border': '#A6F4C5',
+        'event-mint-text': '#065F46',
+        'event-sky': '#EFF6FF',
+        'event-sky-border': '#BFDBFE',
+        'event-sky-text': '#1E40AF',
+        'event-amber': '#FFFBEB',
+        'event-amber-border': '#FDE68A',
+        'event-amber-text': '#92400E',
+        'event-rose': '#FFF1F2',
+        'event-rose-border': '#FECDD3',
+        'event-rose-text': '#9F1239',
+        'light-primary': '#1B4EE3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF3FF',
+        'light-on-primary-container': '#002584',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE1FF',
+        'light-on-secondary-container': '#1B2B68',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E8EDF5',
+        'light-on-background': '#0F1E3D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F1E3D',
+        'light-surface-variant': '#F5F7FB',
+        'light-on-surface-variant': '#5B6B8C',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E8EDF5',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-bg text-navy font-body min-h-[884px] pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Header -->
+  <header class="sticky top-0 z-20 bg-surface-card border-b border-border-subtle px-gutter-lg py-gutter-md flex items-center justify-between">
+    <h1 class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">Appointments</h1>
+    <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-body text-label-md">
+      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+      <span data-design-text-token="label-md">Book</span>
+    </button>
+  </header>
+
+  <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+    <!-- Compact Date Picker Strip -->
+    <section class="bg-surface-card border border-border-subtle rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">December 2026</span>
+        <button type="button" class="px-gutter-sm py-0.5 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm" data-design-text-token="label-sm">Today</button>
+      </div>
+      <div class="grid grid-cols-7 text-center gap-1 tabular-nums">
+        <button type="button" class="py-1.5 rounded-md text-slate-muted font-body text-label-sm flex flex-col items-center"><span>Mo</span><span>30</span></button>
+        <button type="button" class="py-1.5 rounded-md bg-cobalt text-on-cobalt font-body text-label-sm flex flex-col items-center"><span>Tu</span><span>1</span></button>
+        <button type="button" class="py-1.5 rounded-md bg-cobalt-soft text-cobalt font-body text-label-sm flex flex-col items-center"><span>We</span><span>2</span></button>
+        <button type="button" class="py-1.5 rounded-md text-navy font-body text-label-sm flex flex-col items-center"><span>Th</span><span>3</span></button>
+        <button type="button" class="py-1.5 rounded-md text-navy font-body text-label-sm flex flex-col items-center"><span>Fr</span><span>4</span></button>
+        <button type="button" class="py-1.5 rounded-md text-navy font-body text-label-sm flex flex-col items-center"><span>Sa</span><span>5</span></button>
+        <button type="button" class="py-1.5 rounded-md text-navy font-body text-label-sm flex flex-col items-center"><span>Su</span><span>6</span></button>
+      </div>
+    </section>
+
+    <!-- Patient & Status Filter Row -->
+    <div class="flex items-center gap-gutter-sm overflow-x-auto">
+      <span class="px-gutter-md py-1 rounded-full bg-cobalt text-on-cobalt font-body text-label-sm shrink-0" data-design-text-token="label-sm">All family</span>
+      <span class="px-gutter-md py-1 rounded-full bg-surface-card border border-border-subtle text-navy font-body text-label-sm shrink-0" data-design-text-token="label-sm">Leo Patel</span>
+      <span class="px-gutter-md py-1 rounded-full bg-surface-card border border-border-subtle text-navy font-body text-label-sm shrink-0" data-design-text-token="label-sm">Mia Patel</span>
+      <span class="px-gutter-md py-1 rounded-full bg-surface-card border border-border-subtle text-navy font-body text-label-sm shrink-0" data-design-text-token="label-sm">Maya Patel</span>
+    </div>
+
+    <!-- Agenda List -->
+    <section class="flex flex-col gap-gutter-md">
+      <!-- Upcoming Card with Reschedule / Cancel -->
+      <article class="bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-label-md text-cobalt tabular-nums" data-design-text-token="label-md">Wed, Dec 2 · 10:30 AM</span>
+          <span data-component-id="badge-status-confirmed" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-0.5 rounded-full bg-event-sky border border-event-sky-border text-event-sky-text font-body text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrATa-gBb9hlHiRivcX0Qig-SiWIMmoCB28YoesT48W8MEcYbULa_y3QR1W3vhLGK7YP3u-tlTtpkZW7fx2padyPy-Uj7CJcmvW8S9yNO4QT1S6aPM0r4mdJupEb358ECXWoC3tu-Z86OkhLuLIsE2sZrZ_ZEiCy63o2bOCpcIO3r5Khtin0ojEa0OGg2zhXKUODUw7OXPM1Hpph3bt4fYC1rZRXh_Eouisp06R6JYAqtAZoLY64fDji0GbP_rH3" alt="Dr. Emily Chen" class="w-11 h-11 rounded-full object-cover">
+          <div>
+            <h2 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Dr. Emily Chen</h2>
+            <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Pediatrics · Patient: Leo Patel</p>
+            <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Oakridge Children&#39;s Clinic, Suite 204</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-border-subtle">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 py-gutter-sm rounded-full bg-surface-card border border-border-subtle text-navy font-body text-label-md">
+            <span data-design-text-token="label-md">Reschedule</span>
+          </button>
+          <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="flex-1 py-gutter-sm rounded-full bg-event-rose border border-event-rose-border text-event-rose-text font-body text-label-md">
+            <span data-design-text-token="label-md">Cancel visit</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Pending Card -->
+      <article class="bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-label-md text-navy tabular-nums" data-design-text-token="label-md">Tue, Dec 1 · 10:00 AM</span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-event-amber border border-event-amber-border text-event-amber-text font-body text-label-sm" data-design-text-token="label-sm">Pending</span>
+        </div>
+        <p class="font-headline text-title-md text-navy" data-design-text-token="title-md">Dr. Robert Kim · ENT</p>
+        <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Patient: Mia Patel · Oakridge Suite 108</p>
+      </article>
+
+      <!-- Completed Card -->
+      <article class="bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-label-md text-slate-muted tabular-nums" data-design-text-token="label-md">Mon, Nov 30 · 09:00 AM</span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-event-mint border border-event-mint-border text-event-mint-text font-body text-label-sm" data-design-text-token="label-sm">Completed</span>
+        </div>
+        <p class="font-headline text-title-md text-navy" data-design-text-token="title-md">Dr. Sarah Jenkins · General Medicine</p>
+        <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Patient: Maya Patel · Downtown Health Hub</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Patient portal" class="fixed bottom-0 inset-x-0 z-20 bg-surface-card border-t border-border-subtle grid grid-cols-4 py-gutter-sm">
+    <a href="#departments" class="flex flex-col items-center gap-0.5 text-slate-muted">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+      <span class="font-body text-label-sm" data-design-text-token="label-sm">Departments</span>
+    </a>
+    <a href="#appointments" aria-current="page" class="flex flex-col items-center gap-0.5 text-cobalt">
+      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_today</span>
+      <span class="font-body text-label-sm" data-design-text-token="label-sm">Appointments</span>
+    </a>
+    <a href="#prescriptions" class="flex flex-col items-center gap-0.5 text-slate-muted">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medication</span>
+      <span class="font-body text-label-sm" data-design-text-token="label-sm">Prescriptions</span>
+    </a>
+    <a href="#family" class="flex flex-col items-center gap-0.5 text-slate-muted">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+      <span class="font-body text-label-sm" data-design-text-token="label-sm">Family</span>
+    </a>
+  </nav>
+
+
+
+</body></html>

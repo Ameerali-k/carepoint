@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PATIENT
+  CLINICIAN
+}
+
+enum Relationship {
+  SELF
+  SON
+  DAUGHTER
+  CHILD
+}
+
+enum VisitStatus {
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model Account {
+  id        String    @id @default(cuid())
+  phone     String    @unique
+  role      Role      @default(PATIENT)
+  doctor    Doctor?
+  patients  Patient[]
+  sessions  Session[]
+}
+
+model Patient {
+  id           String       @id @default(cuid())
+  accountId    String
+  account      Account      @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  name         String
+  birthDate    DateTime?    @db.Date
+  relationship Relationship
+  archivedAt   DateTime?
+  visits       Visit[]
+
+  @@index([accountId])
+}
+
+model Session {
+  tokenHash String   @id
+  accountId String
+  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([accountId])
+  @@index([expiresAt])
+}
+
+model OtpChallenge {
+  phone      String   @id
+  expiresAt  DateTime
+  consumedAt DateTime?
+}
+
+model RateLimit {
+  key       String   @id
+  count     Int
+  resetsAt  DateTime
+
+  @@index([resetsAt])
+}
+
+model Department {
+  id          String   @id
+  name        String
+  description String
+  doctors     Doctor[]
+}
+
+model Doctor {
+  id           String              @id
+  accountId    String?             @unique
+  account      Account?            @relation(fields: [accountId], references: [id], onDelete: SetNull)
+  departmentId String
+  department   Department          @relation(fields: [departmentId], references: [id])
+  name         String
+  specialty    String
+  location     String
+  image        String?
+  schedule     WeeklySchedule[]
+  exceptions   ScheduleException[]
+  visits       Visit[]
+}
+
+model WeeklySchedule {
+  id          String @id @default(cuid())
+  doctorId    String
+  doctor      Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  weekday     Int
+  startMinute Int
+  endMinute   Int
+
+  @@unique([doctorId, weekday, startMinute])
+}
+
+model ScheduleException {
+  doctorId String
+  doctor   Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  date     DateTime @db.Date
+  // Replaces the weekly schedule for this date. An empty array closes the day.
+  windows  Json
+
+  @@id([doctorId, date])
+}
+
+model Visit {
+  id           String        @id @default(cuid())
+  doctorId     String
+  doctor       Doctor        @relation(fields: [doctorId], references: [id])
+  patientId    String
+  patient      Patient       @relation(fields: [patientId], references: [id])
+  startAt      DateTime
+  endAt        DateTime
+  status       VisitStatus   @default(CONFIRMED)
+  version      Int           @default(0)
+  prescription Prescription?
+
+  @@index([doctorId, startAt])
+  @@index([patientId, startAt])
+}
+
+model Prescription {
+  id        String    @id @default(cuid())
+  visitId   String    @unique
+  visit     Visit     @relation(fields: [visitId], references: [id])
+  medicines Json
+  notes     String    @default("")
+  issuedAt  DateTime?
+  version   Int       @default(0)
+}

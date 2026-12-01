@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint — Family Profiles (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#E8EDF5',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F5F7FB',
+        'border-subtle': '#E2E8F0',
+        'navy': '#0F1E3D',
+        'slate-muted': '#5B6B8C',
+        'cobalt': '#1B4EE3',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#EEF3FF',
+        'event-lavender': '#F3EEFF',
+        'event-lavender-border': '#D4C4FC',
+        'event-lavender-text': '#4A2C91',
+        'event-mint': '#ECFDF3',
+        'event-mint-border': '#A6F4C5',
+        'event-mint-text': '#065F46',
+        'event-sky': '#EFF6FF',
+        'event-sky-border': '#BFDBFE',
+        'event-sky-text': '#1E40AF',
+        'event-amber': '#FFFBEB',
+        'event-amber-border': '#FDE68A',
+        'event-amber-text': '#92400E',
+        'event-rose': '#FFF1F2',
+        'event-rose-border': '#FECDD3',
+        'event-rose-text': '#9F1239',
+        'light-primary': '#1B4EE3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF3FF',
+        'light-on-primary-container': '#002584',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE1FF',
+        'light-on-secondary-container': '#1B2B68',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E8EDF5',
+        'light-on-background': '#0F1E3D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F1E3D',
+        'light-surface-variant': '#F5F7FB',
+        'light-on-surface-variant': '#5B6B8C',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E8EDF5',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-bg text-navy font-body min-h-[1024px] p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="max-w-[1240px] mx-auto bg-surface-card rounded-xl border border-border-subtle shadow-lg shadow-navy/5 p-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Shared Desktop App Shell Header -->
+    <header class="flex items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-border-subtle">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-lg bg-cobalt-soft flex items-center justify-center text-cobalt" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="5.5" r="2.2"></circle><circle cx="17.6" cy="8.7" r="2.2"></circle><circle cx="17.6" cy="15.3" r="2.2"></circle>
+            <circle cx="12" cy="18.5" r="2.2"></circle><circle cx="6.4" cy="15.3" r="2.2"></circle><circle cx="6.4" cy="8.7" r="2.2"></circle>
+          </svg>
+        </div>
+        <span class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">CarePoint</span>
+      </div>
+
+      <nav aria-label="Patient portal" class="flex items-center gap-gutter-xs bg-surface-subtle p-1 rounded-full border border-border-subtle">
+        <a href="#departments" class="px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg text-slate-muted hover:text-navy">
+          <span data-design-text-token="label-lg">Departments</span>
+        </a>
+        <a href="#appointments" class="px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg text-slate-muted hover:text-navy">
+          <span data-design-text-token="label-lg">Appointments</span>
+        </a>
+        <a href="#prescriptions" class="px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg text-slate-muted hover:text-navy">
+          <span data-design-text-token="label-lg">Prescriptions</span>
+        </a>
+        <a href="#family" aria-current="page" class="px-gutter-lg py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-body text-label-lg">
+          <span data-design-text-token="label-lg">Family</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRcVYqhJdNGpsUQRS5CwDg1JGhdwTnZK0ZGH7BRRgW95FouBfgXNFtkmLANbcuHuxnlCaFyAjV9YTQ66MchRPmtjS0gnmTeiH6Qg290l27VN1jYw99Mv6_rMcEz_K69mZCOMXTITEn4yWwExN0vPSgQrjxRI7PoD_k3jZaJ7IBGH4yy33LdOhYoFc53yxiKAFX0g6o5dXjsdtGKMG-k-e4fASJVUgnNdOpA2aXf0avCtrbG6hqXkvSjSmg" alt="Maya Patel" class="w-9 h-9 rounded-full object-cover border border-border-subtle">
+          <div class="hidden xl:flex flex-col">
+            <span class="font-body text-label-md text-navy" data-design-text-token="label-md">Maya Patel</span>
+            <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Family account</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+      <div>
+        <h1 class="font-headline text-headline-lg text-navy" data-design-text-token="headline-lg">Family profiles</h1>
+        <p class="font-body text-body-md text-slate-muted" data-design-text-token="body-md">Manage children under your phone account (+1 (415) 890-3412). Children require no phone number or OTP.</p>
+      </div>
+    </div>
+
+    <main class="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-gutter-xl items-start">
+      <!-- Left: Family Members List -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+        <article class="bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRcVYqhJdNGpsUQRS5CwDg1JGhdwTnZK0ZGH7BRRgW95FouBfgXNFtkmLANbcuHuxnlCaFyAjV9YTQ66MchRPmtjS0gnmTeiH6Qg290l27VN1jYw99Mv6_rMcEz_K69mZCOMXTITEn4yWwExN0vPSgQrjxRI7PoD_k3jZaJ7IBGH4yy33LdOhYoFc53yxiKAFX0g6o5dXjsdtGKMG-k-e4fASJVUgnNdOpA2aXf0avCtrbG6hqXkvSjSmg" alt="Maya Patel" class="w-12 h-12 rounded-full object-cover border border-border-subtle">
+            <div>
+              <h2 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Maya Patel</h2>
+              <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Myself · Account holder</p>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-slate-muted tabular-nums" data-design-text-token="body-sm">Phone: +1 (415) 890-3412</p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-border-subtle">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 py-gutter-sm rounded-full bg-surface-card border border-border-subtle text-navy font-body text-label-md hover:bg-surface-subtle">
+              <span data-design-text-token="label-md">View visits</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="bg-cobalt-soft border-2 border-cobalt rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-cobalt text-on-cobalt flex items-center justify-center font-headline text-title-lg">LP</div>
+            <div>
+              <h2 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Leo Patel</h2>
+              <p class="font-body text-body-sm text-cobalt" data-design-text-token="body-sm">Son · Age 6 · Active filter</p>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-navy tabular-nums" data-design-text-token="body-sm">DOB: Apr 14, 2020 · No phone needed</p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-cobalt/20">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-body text-label-md hover:bg-light-on-primary-container">
+              <span data-design-text-token="label-md">Book for Leo</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-event-lavender border border-event-lavender-border text-event-lavender-text flex items-center justify-center font-headline text-title-lg">MP</div>
+            <div>
+              <h2 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Mia Patel</h2>
+              <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Daughter · Age 3</p>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-slate-muted tabular-nums" data-design-text-token="body-sm">DOB: Sep 22, 2023 · No phone needed</p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-border-subtle">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 py-gutter-sm rounded-full bg-surface-card border border-border-subtle text-navy font-body text-label-md hover:bg-surface-subtle">
+              <span data-design-text-token="label-md">Book for Mia</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right: Add Child Form -->
+      <aside class="bg-surface-card border border-border-subtle rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[22px] text-cobalt" aria-hidden="true">person_add</span>
+          <h2 class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">Add child</h2>
+        </div>
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-navy" data-design-text-token="label-md">Full name</span>
+            <input type="text" placeholder="e.g., Noah Patel" class="w-full rounded-md border border-border-subtle bg-surface-card px-gutter-md py-gutter-sm font-body text-body-md text-navy focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-navy" data-design-text-token="label-md">Date of birth</span>
+            <input type="date" class="w-full rounded-md border border-border-subtle bg-surface-card px-gutter-md py-gutter-sm font-body text-body-md text-navy tabular-nums focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-navy" data-design-text-token="label-md">Relationship</span>
+            <select class="w-full rounded-md border border-border-subtle bg-surface-card px-gutter-md py-gutter-sm font-body text-body-md text-navy focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 focus:outline-none">
+              <option value="Son">Son</option>
+              <option value="Daughter">Daughter</option>
+              <option value="Dependent">Dependent</option>
+            </select>
+          </label>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-body text-label-md hover:bg-light-on-primary-container mt-gutter-xs">
+            <span data-design-text-token="label-md">Add child profile</span>
+          </button>
+        </form>
+      </aside>
+    </main>
+
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: carepoint
+      POSTGRES_PASSWORD: carepoint
+      POSTGRES_DB: carepoint
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - carepoint_pg:/var/lib/postgresql/data
+volumes:
+  carepoint_pg:

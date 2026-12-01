@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint Clinician — Workspace (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#E8EDF5',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F5F7FB',
+        'border-subtle': '#E2E8F0',
+        'navy': '#0F1E3D',
+        'slate-muted': '#5B6B8C',
+        'cobalt': '#1B4EE3',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#EEF3FF',
+        'event-lavender': '#F3EEFF',
+        'event-lavender-border': '#D4C4FC',
+        'event-lavender-text': '#4A2C91',
+        'event-mint': '#ECFDF3',
+        'event-mint-border': '#A6F4C5',
+        'event-mint-text': '#065F46',
+        'event-sky': '#EFF6FF',
+        'event-sky-border': '#BFDBFE',
+        'event-sky-text': '#1E40AF',
+        'event-amber': '#FFFBEB',
+        'event-amber-border': '#FDE68A',
+        'event-amber-text': '#92400E',
+        'event-rose': '#FFF1F2',
+        'event-rose-border': '#FECDD3',
+        'event-rose-text': '#9F1239',
+        'light-primary': '#1B4EE3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF3FF',
+        'light-on-primary-container': '#002584',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE1FF',
+        'light-on-secondary-container': '#1B2B68',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E8EDF5',
+        'light-on-background': '#0F1E3D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F1E3D',
+        'light-surface-variant': '#F5F7FB',
+        'light-on-surface-variant': '#5B6B8C',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E8EDF5',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-bg text-navy font-body min-h-[1024px] p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="max-w-[1240px] mx-auto bg-surface-card rounded-xl border border-border-subtle shadow-lg shadow-navy/5 p-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Clinician Header -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-lg border-b border-border-subtle bg-surface-card">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-lg bg-cobalt-soft flex items-center justify-center text-cobalt" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="5.5" r="2.2"></circle><circle cx="17.6" cy="8.7" r="2.2"></circle><circle cx="17.6" cy="15.3" r="2.2"></circle>
+            <circle cx="12" cy="18.5" r="2.2"></circle><circle cx="6.4" cy="15.3" r="2.2"></circle><circle cx="6.4" cy="8.7" r="2.2"></circle>
+          </svg>
+        </div>
+        <span class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">CarePoint</span>
+        <span class="px-gutter-md py-0.5 rounded-full bg-cobalt-soft text-cobalt font-body text-label-sm" data-design-text-token="label-sm">Clinician</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrATa-gBb9hlHiRivcX0Qig-SiWIMmoCB28YoesT48W8MEcYbULa_y3QR1W3vhLGK7YP3u-tlTtpkZW7fx2padyPy-Uj7CJcmvW8S9yNO4QT1S6aPM0r4mdJupEb358ECXWoC3tu-Z86OkhLuLIsE2sZrZ_ZEiCy63o2bOCpcIO3r5Khtin0ojEa0OGg2zhXKUODUw7OXPM1Hpph3bt4fYC1rZRXh_Eouisp06R6JYAqtAZoLY64fDji0GbP_rH3" alt="Dr. Emily Chen" class="w-9 h-9 rounded-full object-cover border border-border-subtle">
+        <div class="flex flex-col">
+          <span class="font-body text-label-md text-navy" data-design-text-token="label-md">Dr. Emily Chen</span>
+          <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Pediatrics · Oakridge Clinic</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-gutter-xl items-start">
+      <!-- Left: Daily Schedule -->
+      <aside class="bg-surface-subtle border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Daily schedule</h1>
+          <span class="font-body text-label-sm text-slate-muted tabular-nums" data-design-text-token="label-sm">Wed, Dec 2</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" class="w-full text-left p-gutter-md rounded-lg bg-surface-card border border-border-subtle flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-slate-muted tabular-nums" data-design-text-token="label-sm">09:30 AM</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-event-mint border border-event-mint-border text-event-mint-text font-body text-label-sm" data-design-text-token="label-sm">Issued</span>
+            </div>
+            <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">Ethan Brooks (Age 8)</span>
+            <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Annual wellness · Rx #RX-2040</span>
+          </button>
+
+          <button type="button" class="w-full text-left p-gutter-md rounded-lg bg-cobalt text-on-cobalt shadow-sm flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-on-cobalt tabular-nums" data-design-text-token="label-sm">10:30 AM</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-card text-cobalt font-body text-label-sm" data-design-text-token="label-sm">Draft</span>
+            </div>
+            <span class="font-headline text-title-md text-on-cobalt" data-design-text-token="title-md">Leo Patel (Age 6)</span>
+            <span class="font-body text-body-sm text-on-cobalt/90" data-design-text-token="body-sm">Pediatric Check-up · Parent: Maya Patel</span>
+          </button>
+
+          <button type="button" class="w-full text-left p-gutter-md rounded-lg bg-surface-card border border-border-subtle flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-label-sm text-slate-muted tabular-nums" data-design-text-token="label-sm">11:15 AM</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-event-sky border border-event-sky-border text-event-sky-text font-body text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+            </div>
+            <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">Chloe Alvarez (Age 4)</span>
+            <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Follow-up visit</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right: Patient Verification & Prescription Editor -->
+      <section class="bg-surface-card border border-border-subtle rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-border-subtle">
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">Prescription editor</h2>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-event-amber border border-event-amber-border text-event-amber-text font-body text-label-sm" data-design-text-token="label-sm">Draft</span>
+            </div>
+            <p class="font-body text-body-sm text-slate-muted mt-1" data-design-text-token="body-sm">Verify patient identity before issuing prescription.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-cobalt-soft border border-cobalt/20">
+            <span class="material-symbols-outlined text-[20px] text-cobalt" aria-hidden="true">verified_user</span>
+            <div class="tabular-nums">
+              <p class="font-headline text-title-md text-navy" data-design-text-token="title-md">Leo Patel</p>
+              <p class="font-body text-body-sm text-cobalt" data-design-text-token="body-sm">DOB: Apr 14, 2020 (Age 6)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Medicine Rows -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Medications</h3>
+            <button type="button" class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Add medicine row</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_1fr_auto] gap-gutter-sm items-center p-gutter-md rounded-lg bg-surface-subtle border border-border-subtle">
+            <input type="text" value="Pediacillin Suspension" aria-label="Medicine 1 name" class="rounded-md border border-border-subtle bg-surface-card px-gutter-sm py-1.5 text-body-md text-navy">
+            <input type="text" value="250 mg / 5 mL" aria-label="Medicine 1 strength" class="rounded-md border border-border-subtle bg-surface-card px-gutter-sm py-1.5 text-body-md text-navy tabular-nums">
+            <input type="text" value="5 mL · 2x/day" aria-label="Medicine 1 frequency" class="rounded-md border border-border-subtle bg-surface-card px-gutter-sm py-1.5 text-body-md text-navy">
+            <input type="text" value="7 days" aria-label="Medicine 1 duration" class="rounded-md border border-border-subtle bg-surface-card px-gutter-sm py-1.5 text-body-md text-navy">
+            <button type="button" aria-label="Remove row" class="w-9 h-9 rounded-full hover:bg-event-rose text-event-rose-text flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-md text-navy" data-design-text-token="label-md">Clinician instructions &amp; notes</span>
+          <textarea rows="3" class="w-full rounded-md border border-border-subtle bg-surface-card p-gutter-md font-body text-body-md text-navy">Give with food morning and evening. Return if fever persists beyond 48 hours.</textarea>
+        </label>
+
+        <div class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-md border-t border-border-subtle">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full sm:w-auto px-gutter-xl py-gutter-sm rounded-full bg-surface-card border border-border-subtle text-navy font-body text-label-lg hover:bg-surface-subtle">
+            <span data-design-text-token="label-lg">Preview Rx</span>
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full sm:w-auto px-gutter-xl py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-body text-label-lg hover:bg-light-on-primary-container">
+            <span data-design-text-token="label-lg">Issue prescription</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint — Doctor Availability</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#E8EDF5',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F5F7FB',
+        'border-subtle': '#E2E8F0',
+        'navy': '#0F1E3D',
+        'slate-muted': '#5B6B8C',
+        'cobalt': '#1B4EE3',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#EEF3FF',
+        'event-lavender': '#F3EEFF',
+        'event-lavender-border': '#D4C4FC',
+        'event-lavender-text': '#4A2C91',
+        'event-mint': '#ECFDF3',
+        'event-mint-border': '#A6F4C5',
+        'event-mint-text': '#065F46',
+        'event-sky': '#EFF6FF',
+        'event-sky-border': '#BFDBFE',
+        'event-sky-text': '#1E40AF',
+        'event-amber': '#FFFBEB',
+        'event-amber-border': '#FDE68A',
+        'event-amber-text': '#92400E',
+        'event-rose': '#FFF1F2',
+        'event-rose-border': '#FECDD3',
+        'event-rose-text': '#9F1239',
+        'light-primary': '#1B4EE3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF3FF',
+        'light-on-primary-container': '#002584',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE1FF',
+        'light-on-secondary-container': '#1B2B68',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E8EDF5',
+        'light-on-background': '#0F1E3D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F1E3D',
+        'light-surface-variant': '#F5F7FB',
+        'light-on-surface-variant': '#5B6B8C',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E8EDF5',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-bg text-navy font-body min-h-[884px] pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Sticky Contextual Header -->
+  <header class="sticky top-0 z-20 bg-surface-card border-b border-border-subtle px-gutter-lg py-gutter-md flex items-center justify-between">
+    <div class="flex items-center gap-gutter-sm">
+      <button type="button" aria-label="Back to Pediatrics doctors" class="w-9 h-9 rounded-full bg-surface-subtle border border-border-subtle text-navy flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Doctor availability</h1>
+    </div>
+    <span class="font-body text-label-sm text-slate-muted" data-design-text-token="label-sm">Step 2 of 3</span>
+  </header>
+
+  <!-- Persistent Booking-For Banner -->
+  <div class="bg-cobalt-soft border-b border-cobalt/15 px-gutter-lg py-gutter-sm flex items-center justify-between">
+    <div class="flex items-center gap-gutter-xs">
+      <span class="material-symbols-outlined text-[16px] text-cobalt" aria-hidden="true">child_care</span>
+      <span class="font-body text-label-md text-navy" data-design-text-token="label-md">Booking for: <strong>Leo Patel</strong> (Son, 6)</span>
+    </div>
+    <a href="#change-patient" class="font-body text-label-md text-cobalt hover:underline">
+      <span data-design-text-token="label-md">Change</span>
+    </a>
+  </div>
+
+  <main class="p-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Doctor Profile Summary -->
+    <section class="bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex items-center gap-gutter-md">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-EF7QIZCR_OzWPvfHx6uu_ZaPS-tWdpn6pC_eMXG9RcGs7nGxIFKd3T7BhFNDLx8Ym4TmKF5OZ58Ec137ZZj-zGW7ksbbuecvzUQNt6c-Bl_zyM522-yESwToXjToSKJmNbyfeFk_EArOZBypXiKM3zp0MlfLLgJ-QOLrLLVjR7owvL-5WUt8QieGGfeCFsmxTO4M6UFoIjYcxQTlsasKVam3f78fMyD37U2OIfD1YH6PJeAiTjvYT9bVMhLw" alt="Dr. Emily Chen" class="w-14 h-14 rounded-full object-cover border border-border-subtle shrink-0">
+      <div class="flex-1 min-w-0">
+        <h2 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Dr. Emily Chen</h2>
+        <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Pediatrics · MD</p>
+        <div class="flex items-center gap-1 mt-1 text-slate-muted">
+          <span class="material-symbols-outlined text-[14px] text-cobalt" aria-hidden="true">location_on</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">Oakridge Children&#39;s Clinic · Suite 204</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Date Strip -->
+    <section class="bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">December 2026</h2>
+        <button type="button" id="next-available-btn" class="inline-flex items-center gap-1 font-body text-label-md text-cobalt hover:underline">
+          <span data-design-text-token="label-md">Next available date</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-5 gap-gutter-sm tabular-nums">
+        <button type="button" data-date="tue1" class="py-gutter-sm px-1 rounded-md border border-border-subtle bg-surface-subtle text-slate-muted flex flex-col items-center gap-0.5">
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Tue</span>
+          <span class="font-headline text-title-lg" data-design-text-token="title-lg">1</span>
+          <span class="font-body text-label-sm text-event-rose-text" data-design-text-token="label-sm">Full</span>
+        </button>
+        <button type="button" data-date="wed2" class="py-gutter-sm px-1 rounded-md border border-cobalt bg-cobalt text-on-cobalt flex flex-col items-center gap-0.5 shadow-sm">
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Wed</span>
+          <span class="font-headline text-title-lg" data-design-text-token="title-lg">2</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">8 slots</span>
+        </button>
+        <button type="button" data-date="thu3" class="py-gutter-sm px-1 rounded-md border border-border-subtle bg-surface-card text-navy flex flex-col items-center gap-0.5 hover:border-cobalt">
+          <span class="font-body text-label-sm text-slate-muted" data-design-text-token="label-sm">Thu</span>
+          <span class="font-headline text-title-lg" data-design-text-token="title-lg">3</span>
+          <span class="font-body text-label-sm text-event-mint-text" data-design-text-token="label-sm">6 slots</span>
+        </button>
+        <button type="button" data-date="fri4" class="py-gutter-sm px-1 rounded-md border border-border-subtle bg-surface-card text-navy flex flex-col items-center gap-0.5 hover:border-cobalt">
+          <span class="font-body text-label-sm text-slate-muted" data-design-text-token="label-sm">Fri</span>
+          <span class="font-headline text-title-lg" data-design-text-token="title-lg">4</span>
+          <span class="font-body text-label-sm text-event-mint-text" data-design-text-token="label-sm">4 slots</span>
+        </button>
+        <button type="button" data-date="sat5" class="py-gutter-sm px-1 rounded-md border border-border-subtle bg-surface-card text-navy flex flex-col items-center gap-0.5 hover:border-cobalt">
+          <span class="font-body text-label-sm text-slate-muted" data-design-text-token="label-sm">Sat</span>
+          <span class="font-headline text-title-lg" data-design-text-token="title-lg">5</span>
+          <span class="font-body text-label-sm text-event-mint-text" data-design-text-token="label-sm">3 slots</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Time Slots Grouped by Morning, Afternoon, Evening -->
+    <section class="bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Morning -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-cobalt" aria-hidden="true">wb_sunny</span>
+          <h3 class="font-headline text-title-md text-navy" data-design-text-token="title-md">Morning</h3>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm tabular-nums">
+          <button type="button" disabled class="py-gutter-sm px-gutter-sm rounded-md border border-border-subtle bg-light-surface-container text-slate-muted font-body text-label-md line-through cursor-not-allowed">
+            <span data-design-text-token="label-md">09:00 AM</span>
+          </button>
+          <button type="button" class="py-gutter-sm px-gutter-sm rounded-md border border-border-subtle bg-surface-card text-navy font-body text-label-md hover:border-cobalt">
+            <span data-design-text-token="label-md">09:30 AM</span>
+          </button>
+          <button type="button" aria-pressed="true" class="py-gutter-sm px-gutter-sm rounded-md border border-cobalt bg-cobalt text-on-cobalt font-body text-label-md shadow-sm">
+            <span data-design-text-token="label-md">10:30 AM</span>
+          </button>
+          <button type="button" class="py-gutter-sm px-gutter-sm rounded-md border border-border-subtle bg-surface-card text-navy font-body text-label-md hover:border-cobalt">
+            <span data-design-text-token="label-md">11:15 AM</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Afternoon -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-cobalt" aria-hidden="true">light_mode</span>
+          <h3 class="font-headline text-title-md text-navy" data-design-text-token="title-md">Afternoon</h3>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm tabular-nums">
+          <button type="button" disabled class="py-gutter-sm px-gutter-sm rounded-md border border-border-subtle bg-light-surface-container text-slate-muted font-body text-label-md line-through cursor-not-allowed">
+            <span data-design-text-token="label-md">01:30 PM</span>
+          </button>
+          <button type="button" class="py-gutter-sm px-gutter-sm rounded-md border border-border-subtle bg-surface-card text-navy font-body text-label-md hover:border-cobalt">
+            <span data-design-text-token="label-md">02:15 PM</span>
+          </button>
+          <button type="button" class="py-gutter-sm px-gutter-sm rounded-md border border-border-subtle bg-surface-card text-navy font-body text-label-md hover:border-cobalt">
+            <span data-design-text-token="label-md">03:00 PM</span>
+          </button>
+          <button type="button" class="py-gutter-sm px-gutter-sm rounded-md border border-border-subtle bg-surface-card text-navy font-body text-label-md hover:border-cobalt">
+            <span data-design-text-token="label-md">04:00 PM</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Evening -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px] text-cobalt" aria-hidden="true">nights_stay</span>
+          <h3 class="font-headline text-title-md text-navy" data-design-text-token="title-md">Evening</h3>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm tabular-nums">
+          <button type="button" class="py-gutter-sm px-gutter-sm rounded-md border border-border-subtle bg-surface-card text-navy font-body text-label-md hover:border-cobalt">
+            <span data-design-text-token="label-md">05:30 PM</span>
+          </button>
+          <button type="button" class="py-gutter-sm px-gutter-sm rounded-md border border-border-subtle bg-surface-card text-navy font-body text-label-md hover:border-cobalt">
+            <span data-design-text-token="label-md">06:15 PM</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex items-center justify-between pt-gutter-sm border-t border-border-subtle text-body-sm text-slate-muted">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1 font-body text-body-sm" data-design-text-token="body-sm"><span class="w-2.5 h-2.5 rounded-full bg-surface-card border border-border-subtle"></span> Available</span>
+          <span class="inline-flex items-center gap-1 font-body text-body-sm" data-design-text-token="body-sm"><span class="w-2.5 h-2.5 rounded-full bg-cobalt"></span> Selected</span>
+          <span class="inline-flex items-center gap-1 font-body text-body-sm" data-design-text-token="body-sm"><span class="w-2.5 h-2.5 rounded-full bg-light-surface-container border border-border-subtle"></span> Booked</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Action Bar -->
+  <footer class="fixed bottom-0 inset-x-0 z-20 bg-surface-card border-t border-border-subtle px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+    <div class="flex flex-col">
+      <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Selected slot</span>
+      <span class="font-headline text-title-md text-navy tabular-nums" data-design-text-token="title-md">Wed, Dec 2 · 10:30 AM</span>
+    </div>
+    <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-xl py-gutter-md rounded-full bg-cobalt text-on-cobalt font-body text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+      <span data-design-text-token="label-lg">Confirm booking</span>
+    </button>
+  </footer>
+
+
+
+</body></html>

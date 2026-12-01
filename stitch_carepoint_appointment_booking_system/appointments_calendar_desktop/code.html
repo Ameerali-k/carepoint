@@ -1,0 +1,510 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint — Appointments Calendar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#E8EDF5',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F5F7FB',
+        'border-subtle': '#E2E8F0',
+        'navy': '#0F1E3D',
+        'slate-muted': '#5B6B8C',
+        'cobalt': '#1B4EE3',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#EEF3FF',
+        'event-lavender': '#F3EEFF',
+        'event-lavender-border': '#D4C4FC',
+        'event-lavender-text': '#4A2C91',
+        'event-mint': '#ECFDF3',
+        'event-mint-border': '#A6F4C5',
+        'event-mint-text': '#065F46',
+        'event-sky': '#EFF6FF',
+        'event-sky-border': '#BFDBFE',
+        'event-sky-text': '#1E40AF',
+        'event-amber': '#FFFBEB',
+        'event-amber-border': '#FDE68A',
+        'event-amber-text': '#92400E',
+        'event-rose': '#FFF1F2',
+        'event-rose-border': '#FECDD3',
+        'event-rose-text': '#9F1239',
+        'light-primary': '#1B4EE3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF3FF',
+        'light-on-primary-container': '#002584',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE1FF',
+        'light-on-secondary-container': '#1B2B68',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E8EDF5',
+        'light-on-background': '#0F1E3D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F1E3D',
+        'light-surface-variant': '#F5F7FB',
+        'light-on-surface-variant': '#5B6B8C',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E8EDF5',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-bg text-navy font-body min-h-[1024px] p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="max-w-[1240px] mx-auto bg-surface-card rounded-xl border border-border-subtle shadow-lg shadow-navy/5 p-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Top Navigation Shell -->
+    <header class="flex items-center justify-between gap-gutter-lg pb-gutter-lg border-b border-border-subtle">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-lg bg-cobalt-soft flex items-center justify-center text-cobalt" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="5.5" r="2.2"></circle>
+            <circle cx="17.6" cy="8.7" r="2.2"></circle>
+            <circle cx="17.6" cy="15.3" r="2.2"></circle>
+            <circle cx="12" cy="18.5" r="2.2"></circle>
+            <circle cx="6.4" cy="15.3" r="2.2"></circle>
+            <circle cx="6.4" cy="8.7" r="2.2"></circle>
+          </svg>
+        </div>
+        <span class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">CarePoint</span>
+      </div>
+
+      <nav aria-label="Patient portal" class="flex items-center gap-gutter-xs bg-surface-subtle p-1 rounded-full border border-border-subtle">
+        <a href="#departments" class="px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg text-slate-muted hover:text-navy transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Departments</span>
+        </a>
+        <a href="#appointments" aria-current="page" class="px-gutter-lg py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-body text-label-lg">
+          <span data-design-text-token="label-lg">Appointments</span>
+        </a>
+        <a href="#prescriptions" class="px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg text-slate-muted hover:text-navy transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Prescriptions</span>
+        </a>
+        <a href="#family" class="px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg text-slate-muted hover:text-navy transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Family</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative w-9 h-9 rounded-full bg-surface-card border border-border-subtle text-slate-muted hover:text-navy flex items-center justify-center transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-cobalt"></span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Account settings" class="w-9 h-9 rounded-full bg-surface-card border border-border-subtle text-slate-muted hover:text-navy flex items-center justify-center transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-border-subtle">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRcVYqhJdNGpsUQRS5CwDg1JGhdwTnZK0ZGH7BRRgW95FouBfgXNFtkmLANbcuHuxnlCaFyAjV9YTQ66MchRPmtjS0gnmTeiH6Qg290l27VN1jYw99Mv6_rMcEz_K69mZCOMXTITEn4yWwExN0vPSgQrjxRI7PoD_k3jZaJ7IBGH4yy33LdOhYoFc53yxiKAFX0g6o5dXjsdtGKMG-k-e4fASJVUgnNdOpA2aXf0avCtrbG6hqXkvSjSmg" alt="Maya Patel" class="w-9 h-9 rounded-full object-cover border border-border-subtle">
+          <div class="hidden xl:flex flex-col">
+            <span class="font-body text-label-md text-navy" data-design-text-token="label-md">Maya Patel</span>
+            <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Family account</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Title & Primary Action -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-navy" data-design-text-token="headline-lg">Appointments</h1>
+        <p class="font-body text-body-md text-slate-muted" data-design-text-token="body-md">Track upcoming visits, reschedule times, and manage family care schedules.</p>
+      </div>
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-cobalt text-on-cobalt font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-cobalt">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Book appointment</span>
+      </button>
+    </div>
+
+    <!-- Filters & Controls Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <div class="inline-flex items-center gap-gutter-xs bg-surface-subtle border border-border-subtle rounded-full px-gutter-md py-1.5">
+          <span class="material-symbols-outlined text-[16px] text-slate-muted" aria-hidden="true">group</span>
+          <label for="patient-filter" class="sr-only">Filter by patient</label>
+          <select id="patient-filter" class="bg-transparent border-0 p-0 pr-6 font-body text-label-md text-navy focus:ring-0">
+            <option value="all">All family (3)</option>
+            <option value="Maya Patel">Maya Patel (Myself)</option>
+            <option value="Leo Patel">Leo Patel (Son, 6)</option>
+            <option value="Mia Patel">Mia Patel (Daughter, 3)</option>
+          </select>
+        </div>
+
+        <div class="inline-flex items-center gap-gutter-xs bg-surface-subtle border border-border-subtle rounded-full px-gutter-md py-1.5">
+          <span class="material-symbols-outlined text-[16px] text-slate-muted" aria-hidden="true">filter_list</span>
+          <label for="status-filter" class="sr-only">Filter by status</label>
+          <select id="status-filter" class="bg-transparent border-0 p-0 pr-6 font-body text-label-md text-navy focus:ring-0">
+            <option value="all">All statuses</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <!-- Status legend pills -->
+        <div class="hidden lg:flex items-center gap-gutter-xs pl-gutter-sm">
+          <span data-component-id="badge-status-confirmed" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-event-sky border border-event-sky-border text-event-sky-text">
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+          </span>
+          <span data-component-id="badge-status-pending" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-event-amber border border-event-amber-border text-event-amber-text">
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Pending</span>
+          </span>
+          <span data-component-id="badge-status-completed" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-event-mint border border-event-mint-border text-event-mint-text">
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Completed</span>
+          </span>
+          <span data-component-id="badge-status-cancelled" data-component-type="badge" data-component-variant="error" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-event-rose border border-event-rose-border text-event-rose-text">
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Cancelled</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- View Switcher -->
+      <div class="flex items-center gap-gutter-sm">
+        <div role="tablist" aria-label="Calendar view" class="inline-flex items-center bg-surface-subtle border border-border-subtle rounded-full p-1">
+          <button type="button" role="tab" aria-selected="true" class="px-gutter-md py-1 rounded-full bg-surface-card text-navy shadow-sm font-body text-label-md">
+            <span data-design-text-token="label-md">Week</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="px-gutter-md py-1 rounded-full text-slate-muted hover:text-navy font-body text-label-md">
+            <span data-design-text-token="label-md">Month</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="px-gutter-md py-1 rounded-full text-slate-muted hover:text-navy font-body text-label-md">
+            <span data-design-text-token="label-md">Agenda</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="grid grid-cols-1 lg:grid-cols-[268px_1fr] gap-gutter-xl items-start">
+
+      <!-- Left Sidebar: Mini Month Calendar + Upcoming Appointments -->
+      <aside class="flex flex-col gap-gutter-lg">
+
+        <!-- Mini Month Calendar -->
+        <section class="bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">December 2026</h2>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Previous month" class="w-7 h-7 rounded-full bg-cobalt text-on-cobalt flex items-center justify-center hover:opacity-90">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" aria-label="Next month" class="w-7 h-7 rounded-full bg-surface-subtle border border-border-subtle text-navy flex items-center justify-center hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 text-center gap-y-gutter-xs tabular-nums">
+            <span class="font-body text-label-sm text-slate-muted" data-design-text-token="label-sm">Mo</span>
+            <span class="font-body text-label-sm text-slate-muted" data-design-text-token="label-sm">Tu</span>
+            <span class="font-body text-label-sm text-slate-muted" data-design-text-token="label-sm">We</span>
+            <span class="font-body text-label-sm text-slate-muted" data-design-text-token="label-sm">Th</span>
+            <span class="font-body text-label-sm text-slate-muted" data-design-text-token="label-sm">Fr</span>
+            <span class="font-body text-label-sm text-slate-muted" data-design-text-token="label-sm">Sa</span>
+            <span class="font-body text-label-sm text-slate-muted" data-design-text-token="label-sm">Su</span>
+
+            <!-- Active Week Row -->
+            <span class="py-1 font-body text-body-sm text-slate-muted bg-cobalt-soft rounded-l-full">30</span>
+            <span class="py-1 font-body text-body-sm bg-cobalt text-on-cobalt rounded-full font-semibold">1</span>
+            <span class="py-1 font-body text-body-sm text-navy bg-cobalt-soft">2</span>
+            <span class="py-1 font-body text-body-sm text-navy bg-cobalt-soft">3</span>
+            <span class="py-1 font-body text-body-sm text-navy bg-cobalt-soft">4</span>
+            <span class="py-1 font-body text-body-sm text-navy bg-cobalt-soft">5</span>
+            <span class="py-1 font-body text-body-sm text-navy bg-cobalt-soft rounded-r-full">6</span>
+
+            <!-- Rest of month -->
+            <span class="py-1 font-body text-body-sm text-navy">7</span>
+            <span class="py-1 font-body text-body-sm text-navy">8</span>
+            <span class="py-1 font-body text-body-sm text-navy">9</span>
+            <span class="py-1 font-body text-body-sm text-navy">10</span>
+            <span class="py-1 font-body text-body-sm text-navy">11</span>
+            <span class="py-1 font-body text-body-sm text-navy">12</span>
+            <span class="py-1 font-body text-body-sm text-navy">13</span>
+
+            <span class="py-1 font-body text-body-sm text-navy">14</span>
+            <span class="py-1 font-body text-body-sm text-navy">15</span>
+            <span class="py-1 font-body text-body-sm text-navy">16</span>
+            <span class="py-1 font-body text-body-sm text-navy">17</span>
+            <span class="py-1 font-body text-body-sm text-navy">18</span>
+            <span class="py-1 font-body text-body-sm text-navy">19</span>
+            <span class="py-1 font-body text-body-sm text-navy">20</span>
+
+            <span class="py-1 font-body text-body-sm text-navy">21</span>
+            <span class="py-1 font-body text-body-sm text-navy">22</span>
+            <span class="py-1 font-body text-body-sm text-navy">23</span>
+            <span class="py-1 font-body text-body-sm text-navy">24</span>
+            <span class="py-1 font-body text-body-sm text-navy">25</span>
+            <span class="py-1 font-body text-body-sm text-navy">26</span>
+            <span class="py-1 font-body text-body-sm text-navy">27</span>
+
+            <span class="py-1 font-body text-body-sm text-navy">28</span>
+            <span class="py-1 font-body text-body-sm text-navy">29</span>
+            <span class="py-1 font-body text-body-sm text-navy">30</span>
+            <span class="py-1 font-body text-body-sm text-navy">31</span>
+            <span class="py-1 font-body text-body-sm text-slate-muted">1</span>
+            <span class="py-1 font-body text-body-sm text-slate-muted">2</span>
+            <span class="py-1 font-body text-body-sm text-slate-muted">3</span>
+          </div>
+        </section>
+
+        <!-- Upcoming Appointments List -->
+        <section class="bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Upcoming visits</h2>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-cobalt-soft text-cobalt">
+              <span class="font-body text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface-subtle border border-border-subtle">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-EF7QIZCR_OzWPvfHx6uu_ZaPS-tWdpn6pC_eMXG9RcGs7nGxIFKd3T7BhFNDLx8Ym4TmKF5OZ58Ec137ZZj-zGW7ksbbuecvzUQNt6c-Bl_zyM522-yESwToXjToSKJmNbyfeFk_EArOZBypXiKM3zp0MlfLLgJ-QOLrLLVjR7owvL-5WUt8QieGGfeCFsmxTO4M6UFoIjYcxQTlsasKVam3f78fMyD37U2OIfD1YH6PJeAiTjvYT9bVMhLw" alt="Dr. Emily Chen" class="w-10 h-10 rounded-full object-cover shrink-0">
+              <div class="min-w-0 flex-1">
+                <p class="font-body text-title-md text-navy" data-design-text-token="title-md">Dr. Emily Chen</p>
+                <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Pediatrics · Leo Patel</p>
+                <p class="font-body text-label-sm text-cobalt tabular-nums mt-0.5" data-design-text-token="label-sm">Wed Dec 2 · 10:30 AM</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md p-gutter-sm rounded-md bg-surface-card border border-border-subtle">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3qy96aZXeh4KdOkDcaRp28DfEJ1HttXxM9omvpVCL1mii9Ht161yGjQPIqMFkuQUX9jQ9k8b-irw1BBZ_dzPBOOMShlXkArtASXXgMBM-Bv5mkndM2r_LdjtZx269aHFwqBYnQPcGAkwLx0eawig7E8sMSX-j6Iq4tfNATjshBWCt9s9xHy844KsPjdR2htBPeoPUwBoBWM5KZbAtAFMgOXTxPqxdOnamJSCT0q2om6cfMiRMaj6vNwUMa9Hv0A" alt="Dr. Michael Lee" class="w-10 h-10 rounded-full object-cover shrink-0">
+              <div class="min-w-0 flex-1">
+                <p class="font-body text-title-md text-navy" data-design-text-token="title-md">Dr. Michael Lee</p>
+                <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Dermatology · Maya Patel</p>
+                <p class="font-body text-label-sm text-slate-muted tabular-nums mt-0.5" data-design-text-token="label-sm">Thu Dec 3 · 01:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-gutter-sm rounded-full bg-cobalt text-on-cobalt font-body text-label-md hover:bg-light-on-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">See all visits</span>
+          </button>
+        </section>
+
+      </aside>
+
+      <!-- Right Main Calendar Area -->
+      <section class="bg-surface-card border border-border-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md relative">
+        <!-- Calendar Top Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-border-subtle">
+          <div class="flex items-center gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-navy" data-design-text-token="headline-md">Nov 30 – Dec 5, 2026</h2>
+            <button type="button" class="px-gutter-md py-1 rounded-full bg-cobalt-soft text-cobalt font-body text-label-md hover:bg-cobalt hover:text-on-cobalt transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Today</span>
+            </button>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Previous week" class="w-7 h-7 rounded-full border border-border-subtle text-slate-muted hover:text-navy flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" aria-label="Next week" class="w-7 h-7 rounded-full border border-border-subtle text-slate-muted hover:text-navy flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+          <span class="font-body text-body-sm text-slate-muted tabular-nums" data-design-text-token="body-sm">PST (GMT-8)</span>
+        </div>
+
+        <!-- Weekly Grid View -->
+        <div class="overflow-x-auto">
+          <div class="min-w-[820px] grid grid-cols-[64px_repeat(6,1fr)]">
+            <!-- Day Header Row -->
+            <div class="py-gutter-sm text-center font-body text-label-sm text-slate-muted border-b border-border-subtle">Time</div>
+            <div class="py-gutter-sm text-center border-b border-l border-border-subtle">
+              <span class="font-body text-label-sm text-slate-muted block" data-design-text-token="label-sm">MON 30</span>
+            </div>
+            <div class="py-gutter-sm text-center border-b border-l border-border-subtle bg-cobalt-soft/50">
+              <span class="font-body text-label-sm text-cobalt block" data-design-text-token="label-sm">TUE 1 · Today</span>
+            </div>
+            <div class="py-gutter-sm text-center border-b border-l border-border-subtle">
+              <span class="font-body text-label-sm text-navy block" data-design-text-token="label-sm">WED 2</span>
+            </div>
+            <div class="py-gutter-sm text-center border-b border-l border-border-subtle">
+              <span class="font-body text-label-sm text-slate-muted block" data-design-text-token="label-sm">THU 3</span>
+            </div>
+            <div class="py-gutter-sm text-center border-b border-l border-border-subtle">
+              <span class="font-body text-label-sm text-slate-muted block" data-design-text-token="label-sm">FRI 4</span>
+            </div>
+            <div class="py-gutter-sm text-center border-b border-l border-border-subtle">
+              <span class="font-body text-label-sm text-slate-muted block" data-design-text-token="label-sm">SAT 5</span>
+            </div>
+
+            <!-- 09:00 AM Row -->
+            <div class="py-gutter-lg pr-gutter-sm text-right font-body text-label-sm text-slate-muted tabular-nums border-b border-border-subtle">09:00</div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle min-h-[104px]">
+              <button type="button" class="w-full text-left p-gutter-sm rounded-md bg-event-mint border border-event-mint-border flex flex-col gap-1 hover:shadow-sm transition-shadow">
+                <span class="self-start px-1.5 py-0.5 rounded-full bg-surface-card text-event-mint-text font-body text-label-sm" data-design-text-token="label-sm">Completed</span>
+                <span class="font-body text-label-sm text-event-mint-text tabular-nums" data-design-text-token="label-sm">09:00 AM</span>
+                <span class="font-body text-title-md text-navy" data-design-text-token="title-md">Dr. S. Jenkins</span>
+                <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Maya Patel</span>
+              </button>
+            </div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle bg-cobalt-soft/20 min-h-[104px]"></div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle min-h-[104px]"></div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle min-h-[104px]"></div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle min-h-[104px]"></div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle min-h-[104px]"></div>
+
+            <!-- 10:00 AM Row -->
+            <div class="py-gutter-lg pr-gutter-sm text-right font-body text-label-sm text-cobalt tabular-nums border-b border-border-subtle">10:00</div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle min-h-[112px]"></div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle bg-cobalt-soft/20 min-h-[112px]">
+              <button type="button" class="w-full text-left p-gutter-sm rounded-md bg-event-amber border border-event-amber-border flex flex-col gap-1 hover:shadow-sm transition-shadow">
+                <span class="self-start px-1.5 py-0.5 rounded-full bg-surface-card text-event-amber-text font-body text-label-sm" data-design-text-token="label-sm">Pending</span>
+                <span class="font-body text-label-sm text-event-amber-text tabular-nums" data-design-text-token="label-sm">10:00 AM</span>
+                <span class="font-body text-title-md text-navy" data-design-text-token="title-md">Dr. Robert Kim</span>
+                <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Mia Patel</span>
+              </button>
+            </div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle min-h-[112px]">
+              <button type="button" class="w-full text-left p-gutter-sm rounded-md bg-cobalt text-on-cobalt shadow-md shadow-cobalt/20 flex flex-col gap-1">
+                <span class="self-start px-1.5 py-0.5 rounded-full bg-surface-card text-cobalt font-body text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+                <span class="font-body text-label-sm text-on-cobalt tabular-nums" data-design-text-token="label-sm">10:30 AM</span>
+                <span class="font-body text-title-md text-on-cobalt" data-design-text-token="title-md">Dr. Emily Chen</span>
+                <span class="font-body text-body-sm text-on-cobalt/90" data-design-text-token="body-sm">Leo Patel</span>
+              </button>
+            </div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle min-h-[112px]"></div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle min-h-[112px]">
+              <button type="button" class="w-full text-left p-gutter-sm rounded-md bg-event-rose border border-event-rose-border flex flex-col gap-1 hover:shadow-sm transition-shadow">
+                <span class="self-start px-1.5 py-0.5 rounded-full bg-surface-card text-event-rose-text font-body text-label-sm" data-design-text-token="label-sm">Cancelled</span>
+                <span class="font-body text-label-sm text-event-rose-text tabular-nums" data-design-text-token="label-sm">10:30 AM</span>
+                <span class="font-body text-title-md text-navy" data-design-text-token="title-md">Dr. Emily Chen</span>
+                <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Mia Patel</span>
+              </button>
+            </div>
+            <div class="p-gutter-xs border-b border-l border-border-subtle min-h-[112px]"></div>
+
+            <!-- 01:00 PM Row -->
+            <div class="py-gutter-lg pr-gutter-sm text-right font-body text-label-sm text-slate-muted tabular-nums">13:00</div>
+            <div class="p-gutter-xs border-l border-border-subtle min-h-[104px]"></div>
+            <div class="p-gutter-xs border-l border-border-subtle bg-cobalt-soft/20 min-h-[104px]"></div>
+            <div class="p-gutter-xs border-l border-border-subtle min-h-[104px]"></div>
+            <div class="p-gutter-xs border-l border-border-subtle min-h-[104px]">
+              <button type="button" class="w-full text-left p-gutter-sm rounded-md bg-event-lavender border border-event-lavender-border flex flex-col gap-1 hover:shadow-sm transition-shadow">
+                <span class="self-start px-1.5 py-0.5 rounded-full bg-surface-card text-event-lavender-text font-body text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+                <span class="font-body text-label-sm text-event-lavender-text tabular-nums" data-design-text-token="label-sm">01:00 PM</span>
+                <span class="font-body text-title-md text-navy" data-design-text-token="title-md">Dr. M. Lee</span>
+                <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Maya Patel</span>
+              </button>
+            </div>
+            <div class="p-gutter-xs border-l border-border-subtle min-h-[104px]"></div>
+            <div class="p-gutter-xs border-l border-border-subtle min-h-[104px]"></div>
+          </div>
+        </div>
+
+        <!-- Floating Appointment Detail Panel -->
+        <aside data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Selected appointment details" class="lg:absolute lg:right-gutter-lg lg:bottom-gutter-lg w-full lg:w-[320px] bg-surface-card border border-border-subtle rounded-lg p-gutter-lg shadow-xl shadow-navy/10 flex flex-col gap-gutter-md z-10">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-event-sky border border-event-sky-border text-event-sky-text font-body text-label-sm mb-1" data-design-text-token="label-sm">Confirmed</span>
+              <h3 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Pediatric Check-up</h3>
+              <p class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Dr. Emily Chen · Pediatrics</p>
+            </div>
+            <button type="button" aria-label="Close detail panel" class="w-7 h-7 rounded-full hover:bg-surface-subtle text-slate-muted flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-border-subtle">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-cobalt" aria-hidden="true">person</span>
+              <span class="font-body text-body-md text-navy" data-design-text-token="body-md">Patient: <strong>Leo Patel</strong> (Age 6)</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-cobalt" aria-hidden="true">schedule</span>
+              <span class="font-body text-body-md text-navy tabular-nums" data-design-text-token="body-md">Wed, Dec 2 · 10:30 – 11:00 AM</span>
+            </div>
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-cobalt mt-0.5" aria-hidden="true">location_on</span>
+              <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Oakridge Children&#39;s Clinic, Suite 204, 420 Oakridge Ave</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-border-subtle">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 py-gutter-sm px-gutter-md rounded-full bg-surface-card border border-border-subtle text-navy font-body text-label-md hover:bg-surface-subtle transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Reschedule</span>
+            </button>
+            <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="flex-1 py-gutter-sm px-gutter-md rounded-full bg-event-rose border border-event-rose-border text-event-rose-text font-body text-label-md hover:bg-light-error-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Cancel visit</span>
+            </button>
+          </div>
+        </aside>
+
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

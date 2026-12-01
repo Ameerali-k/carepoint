@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint — Booking Confirmed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#E8EDF5',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F5F7FB',
+        'border-subtle': '#E2E8F0',
+        'navy': '#0F1E3D',
+        'slate-muted': '#5B6B8C',
+        'cobalt': '#1B4EE3',
+        'on-cobalt': '#FFFFFF',
+        'cobalt-soft': '#EEF3FF',
+        'event-lavender': '#F3EEFF',
+        'event-lavender-border': '#D4C4FC',
+        'event-lavender-text': '#4A2C91',
+        'event-mint': '#ECFDF3',
+        'event-mint-border': '#A6F4C5',
+        'event-mint-text': '#065F46',
+        'event-sky': '#EFF6FF',
+        'event-sky-border': '#BFDBFE',
+        'event-sky-text': '#1E40AF',
+        'event-amber': '#FFFBEB',
+        'event-amber-border': '#FDE68A',
+        'event-amber-text': '#92400E',
+        'event-rose': '#FFF1F2',
+        'event-rose-border': '#FECDD3',
+        'event-rose-text': '#9F1239',
+        'light-primary': '#1B4EE3',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF3FF',
+        'light-on-primary-container': '#002584',
+        'light-secondary': '#4B5B9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE1FF',
+        'light-on-secondary-container': '#1B2B68',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#E8EDF5',
+        'light-on-background': '#0F1E3D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F1E3D',
+        'light-surface-variant': '#F5F7FB',
+        'light-on-surface-variant': '#5B6B8C',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E8EDF5',
+        'light-outline': '#747687',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-bg text-navy font-body min-h-[884px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Minimal Header -->
+  <header class="flex items-center justify-between pt-gutter-sm">
+    <div class="flex items-center gap-gutter-sm">
+      <div class="w-8 h-8 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-center text-cobalt" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="5.5" r="2.2"></circle>
+          <circle cx="17.6" cy="8.7" r="2.2"></circle>
+          <circle cx="17.6" cy="15.3" r="2.2"></circle>
+          <circle cx="12" cy="18.5" r="2.2"></circle>
+          <circle cx="6.4" cy="15.3" r="2.2"></circle>
+          <circle cx="6.4" cy="8.7" r="2.2"></circle>
+        </svg>
+      </div>
+      <span class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">CarePoint</span>
+    </div>
+    <span class="font-mono text-mono-sm text-slate-muted tabular-nums" data-design-text-token="mono-sm">#CP-8492</span>
+  </header>
+
+  <!-- Confirmation Card -->
+  <main class="my-auto py-gutter-lg">
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-border-subtle rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-14 h-14 rounded-full bg-event-mint border border-event-mint-border text-event-mint-text flex items-center justify-center">
+          <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </div>
+        <span data-component-id="badge-status-confirmed" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-md py-0.5 rounded-full bg-event-sky border border-event-sky-border text-event-sky-text">
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+        </span>
+        <h1 class="font-headline text-headline-lg-mobile text-navy text-balance" data-design-text-token="headline-lg-mobile">Appointment confirmed</h1>
+        <p class="font-body text-body-md text-slate-muted text-pretty" data-design-text-token="body-md">We sent a confirmation SMS to +1 (415) 890-3412.</p>
+      </div>
+
+      <!-- Structured Summary -->
+      <div class="rounded-lg bg-surface-subtle border border-border-subtle p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-border-subtle">
+          <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Patient</span>
+          <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">Leo Patel (Son, 6)</span>
+        </div>
+
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-border-subtle">
+          <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Doctor</span>
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-EF7QIZCR_OzWPvfHx6uu_ZaPS-tWdpn6pC_eMXG9RcGs7nGxIFKd3T7BhFNDLx8Ym4TmKF5OZ58Ec137ZZj-zGW7ksbbuecvzUQNt6c-Bl_zyM522-yESwToXjToSKJmNbyfeFk_EArOZBypXiKM3zp0MlfLLgJ-QOLrLLVjR7owvL-5WUt8QieGGfeCFsmxTO4M6UFoIjYcxQTlsasKVam3f78fMyD37U2OIfD1YH6PJeAiTjvYT9bVMhLw" alt="Dr. Emily Chen" class="w-6 h-6 rounded-full object-cover">
+            <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">Dr. Emily Chen</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-border-subtle">
+          <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Department</span>
+          <span class="font-body text-body-md text-navy" data-design-text-token="body-md">Pediatrics</span>
+        </div>
+
+        <div class="flex items-start justify-between gap-gutter-md pb-gutter-sm border-b border-border-subtle">
+          <span class="font-body text-body-sm text-slate-muted shrink-0" data-design-text-token="body-sm">Clinic</span>
+          <span class="font-body text-body-md text-navy text-right" data-design-text-token="body-md">Oakridge Children&#39;s Clinic, Suite 204</span>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Date &amp; time</span>
+          <span class="font-headline text-title-md text-cobalt tabular-nums" data-design-text-token="title-md">Wed, Dec 2 · 10:30 AM</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-gutter-sm">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-gutter-md rounded-full bg-cobalt text-on-cobalt font-body text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">View appointment</span>
+        </button>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full py-gutter-md rounded-full bg-surface-card border border-border-subtle text-navy font-body text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Book another visit</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center pb-gutter-sm">
+    <span class="font-body text-body-sm text-slate-muted" data-design-text-token="body-sm">Arrive 10 minutes early for check-in</span>
+  </footer>
+
+
+
+</body></html>
