@@ -9,6 +9,7 @@ import { ArrowLeft, CalendarDays, Check, ChevronRight, Plus } from "lucide-react
 import { api, errorMessage, RequestError, useResource } from "@/lib/client";
 import { dayKey, onDay, validDay, visitTime } from "@/lib/clinic";
 import type { Slot, Visit } from "@/lib/types";
+import { useDemoPrefix } from "@/lib/workspace";
 import { DateStrip, MonthPicker } from "./date-picker";
 import { SlotPicker, VisitSummary } from "./booking";
 import { Avatar, Button, Empty, Heading, Loading, Problem, Status } from "./ui";
@@ -32,7 +33,8 @@ function useClock(initialNow: number) {
 }
 
 function VisitLink({ visit, zone, withDate = false }: { visit: Visit; zone: string; withDate?: boolean }) {
-  return <Link href={`/portal/appointments/${visit.id}`} className="visit-link">
+  const prefix = useDemoPrefix();
+  return <Link href={`${prefix}/portal/appointments/${visit.id}`} className="visit-link">
     <div className="person min-w-0">
       <Avatar name={visit.doctor.name} image={visit.doctor.image} />
       <div><strong>{visit.doctor.name}</strong><span className="muted block text-xs">{visit.patient.name} · {visit.doctor.specialty}</span>
@@ -43,6 +45,7 @@ function VisitLink({ visit, zone, withDate = false }: { visit: Visit; zone: stri
 }
 
 export function Appointments({ zone, today, initialNow, day }: { zone: string; today: string; initialNow: number; day?: string }) {
+  const prefix = useDemoPrefix();
   const router = useRouter();
   const resource = useResource<Visit[]>("visits");
   const [selected, setSelected] = useState(day && validDay(day) ? day : today);
@@ -61,7 +64,7 @@ export function Appointments({ zone, today, initialNow, day }: { zone: string; t
 
   return <div className="stack">
     <Heading title="Appointments" description={`Manage visits for your family · ${zone}`}
-      action={<Button asChild><Link href="/portal/departments"><Plus size={17} /> Book appointment</Link></Button>} />
+      action={<Button asChild><Link href={`${prefix}/portal/departments`}><Plus size={17} /> Book appointment</Link></Button>} />
     <div className="filters">
       <div className="switcher" role="group" aria-label="Appointment period">
         {(["upcoming", "past"] as const).map((value) => <button type="button" key={value} aria-pressed={period === value} onClick={() => {
@@ -87,7 +90,7 @@ export function Appointments({ zone, today, initialNow, day }: { zone: string; t
         </section>
       </aside>
       <DesktopCalendar day={selected} today={today} zone={zone} visits={shown} onDay={setSelected}
-        onVisit={(visit) => router.push(`/portal/appointments/${visit.id}`)} />
+        onVisit={(visit) => router.push(`${prefix}/portal/appointments/${visit.id}`)} />
     </div> : <div className="stack-sm">
       <section className="card"><DateStrip value={selected} onChange={setSelected} zone={zone} /></section>
       <section className="stack-tight" aria-label="Appointments agenda">
@@ -104,6 +107,7 @@ export function Appointments({ zone, today, initialNow, day }: { zone: string; t
 }
 
 export function AppointmentDetails({ id, zone, today, initialNow, booked }: { id: string; zone: string; today: string; initialNow: number; booked: boolean }) {
+  const prefix = useDemoPrefix();
   const router = useRouter();
   const resource = useResource<Visit>(`visits/${id}`);
   const [changed, setChanged] = useState<Visit>();
@@ -133,7 +137,7 @@ export function AppointmentDetails({ id, zone, today, initialNow, booked }: { id
       setChanged(updated);
       setMessage(action === "cancel" ? "Appointment cancelled." : "Appointment rescheduled.");
       setAction(undefined);
-      if (booked) router.replace(`/portal/appointments/${id}`, { scroll: false });
+      if (booked) router.replace(`${prefix}/portal/appointments/${id}`, { scroll: false });
     } catch (error) {
       setError(errorMessage(error));
       if (error instanceof RequestError && error.status === 409) {
@@ -146,7 +150,7 @@ export function AppointmentDetails({ id, zone, today, initialNow, booked }: { id
   }
 
   return <div className="stack-sm">
-    <Button asChild variant="ghost" className="self-start -ml-3"><Link href="/portal/appointments"><ArrowLeft size={17} /> Appointments</Link></Button>
+    <Button asChild variant="ghost" className="self-start -ml-3"><Link href={`${prefix}/portal/appointments`}><ArrowLeft size={17} /> Appointments</Link></Button>
     {resource.loading && !visit && <Loading label="Loading appointment…" />}
     {resource.error && <Problem message={resource.error} retry={resource.reload} />}
     {visit && <article className="card elevated detail-card stack">
@@ -159,8 +163,8 @@ export function AppointmentDetails({ id, zone, today, initialNow, booked }: { id
       {message && <p className="notice" role="status">{message}</p>}
       <VisitSummary doctor={visit.doctor} patient={visit.patient.name} startAt={visit.startAt} endAt={visit.endAt} zone={zone} />
       <div className="flex flex-wrap gap-2">
-        <Button asChild><Link href={`/portal/appointments?day=${dayKey(visit.startAt, zone)}`}><CalendarDays size={17} /> View on calendar</Link></Button>
-        {visit.prescription?.issuedAt && <Button asChild variant="outline"><Link href={`/portal/prescriptions/${visit.prescription.id}`}>View prescription</Link></Button>}
+        <Button asChild><Link href={`${prefix}/portal/appointments?day=${dayKey(visit.startAt, zone)}`}><CalendarDays size={17} /> View on calendar</Link></Button>
+        {visit.prescription?.issuedAt && <Button asChild variant="outline"><Link href={`${prefix}/portal/prescriptions/${visit.prescription.id}`}>View prescription</Link></Button>}
         {canChange && <><Button variant="outline" onClick={() => open("reschedule")}>Reschedule</Button>
           <Button variant="danger" onClick={() => open("cancel")}>Cancel appointment</Button></>}
       </div>

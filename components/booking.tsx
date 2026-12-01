@@ -8,6 +8,7 @@ import { ArrowLeft, CalendarDays, Clock3, MapPin, Moon, Plus, Sun, Sunrise } fro
 import { api, errorMessage, RequestError, useResource } from "@/lib/client";
 import { dayKey, onDay, shiftDay, visitTime } from "@/lib/clinic";
 import type { Department, Doctor, Profile, Slot, Visit } from "@/lib/types";
+import { useDemoPrefix } from "@/lib/workspace";
 import { MonthPicker } from "./date-picker";
 import { ProfileForm, relationships } from "./family";
 import { Avatar, Button, Empty, Heading, Loading, Problem } from "./ui";
@@ -57,6 +58,7 @@ export function VisitSummary({ doctor, patient, startAt, endAt, zone }: {
 }
 
 export function Booking({ doctorId, zone, today }: { doctorId: string; zone: string; today: string }) {
+  const prefix = useDemoPrefix();
   const router = useRouter();
   const directory = useResource<Department[]>("directory");
   const profiles = useResource<Profile[]>("profiles");
@@ -77,7 +79,7 @@ export function Booking({ doctorId, zone, today }: { doctorId: string; zone: str
     setError("");
     try {
       const visit = await api<Visit>("visits", "POST", { doctorId, patientId: patient.id, startAt: slot.startAt });
-      router.push(`/portal/appointments/${visit.id}?booked=1`);
+      router.push(`${prefix}/portal/appointments/${visit.id}?booked=1`);
     } catch (error) {
       if (error instanceof RequestError && error.status === 409) {
         setRefresh((value) => value + 1);
@@ -89,7 +91,7 @@ export function Booking({ doctorId, zone, today }: { doctorId: string; zone: str
   }
 
   return <div className="stack">
-    <Button asChild variant="ghost" className="self-start -ml-3"><Link href="/portal/departments"><ArrowLeft size={17} /> Departments</Link></Button>
+    <Button asChild variant="ghost" className="self-start -ml-3"><Link href={`${prefix}/portal/departments`}><ArrowLeft size={17} /> Departments</Link></Button>
     <Heading title="Book appointment" description={patient ? `Booking for ${patient.name}` : undefined} />
     {directory.loading && <Loading label="Loading doctor profile…" />}
     {directory.error && <Problem message={directory.error} retry={directory.reload} />}

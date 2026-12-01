@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { CalendarDays, ClipboardPlus, HeartPulse, LogOut, UsersRound } from "lucide-react";
 import { useState } from "react";
 import { api, errorMessage } from "@/lib/client";
+import { useDemoPrefix } from "@/lib/workspace";
 import { Avatar, Brand, Button, Problem } from "./ui";
 
 const pages = [
@@ -16,6 +17,7 @@ const pages = [
 ];
 
 export function SignOut() {
+  const prefix = useDemoPrefix();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   return <div className="flex flex-wrap items-center gap-2">
@@ -24,7 +26,7 @@ export function SignOut() {
       setError("");
       try {
         await api("auth/logout", "POST");
-        window.location.replace(window.location.origin);
+        window.location.replace(window.location.origin + prefix);
       } catch (error) {
         setError(errorMessage(error));
         setPending(false);
@@ -36,17 +38,21 @@ export function SignOut() {
 
 export function PortalShell({ name, children }: { name: string; children: ReactNode }) {
   const pathname = usePathname();
-  const active = pathname.split("/")[2];
+  const prefix = useDemoPrefix();
+  const active = pathname.slice(prefix.length).split("/")[2];
   return <div className="frame portal">
-    <header className="app-header"><Brand href="/portal/departments" />
+    <header className="app-header"><Brand href={`${prefix}/portal/departments`} />
       <nav className="portal-nav" aria-label="Patient portal">{pages.map(({ href, title, icon: Icon }) => {
         const current = active === href || (href === "departments" && active === "book");
-        return <Link key={href} href={`/portal/${href}`} className={current ? "active" : ""} aria-current={current ? "page" : undefined}>
+        return <Link key={href} href={`${prefix}/portal/${href}`} className={current ? "active" : ""} aria-current={current ? "page" : undefined}>
           <Icon size={18} className="lg:hidden" aria-hidden="true" /><span>{title}</span>
         </Link>;
       })}</nav>
       <div className="account"><Avatar name={name} /><span>{name}</span><SignOut /></div>
     </header>
-    <main id="main" className="portal-main">{children}</main>
+    <main id="main" className="portal-main">
+      {prefix && <p className="notice mb-4">Demo workspace · Fictional data saved in this browser.</p>}
+      {children}
+    </main>
   </div>;
 }

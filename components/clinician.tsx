@@ -9,6 +9,7 @@ import { dayKey, onDay, shiftDay, validDay, visitTime } from "@/lib/clinic";
 import { api, errorMessage, useResource } from "@/lib/client";
 import { type Medicine, type PrescriptionInput, prescriptionSchema } from "@/lib/schemas";
 import type { Prescription, Visit } from "@/lib/types";
+import { useDemoPrefix } from "@/lib/workspace";
 import { SignOut } from "./portal-shell";
 import { medicineFields, medicineKeys, MedicineRows } from "./prescriptions";
 import { Avatar, Brand, Button, Empty, Loading, Problem, Status } from "./ui";
@@ -102,6 +103,7 @@ function PrescriptionEditor({ visit, initial, zone, onSaved }: {
 export function Clinician({ doctor, image, today, initialDay, zone }: {
   doctor: string; image: string | null; today: string; initialDay?: string; zone: string;
 }) {
+  const prefix = useDemoPrefix();
   const [day, setDay] = useState(initialDay && validDay(initialDay) ? initialDay : today);
   const [selected, setSelected] = useState<Visit>();
   const schedule = useResource<Visit[]>(`clinician?day=${day}`);
@@ -114,11 +116,12 @@ export function Clinician({ doctor, image, today, initialDay, zone }: {
   }
 
   return <div className="frame clinician-frame">
-    <header className="app-header clinician-header"><Brand href="/clinician" />
+    <header className="app-header clinician-header"><Brand href={`${prefix}/clinician`} />
       <span className="font-semibold text-cobalt">Clinician workspace</span>
       <div className="account"><Avatar name={doctor} image={image} /><span>{doctor}</span><SignOut /></div>
     </header>
     <main id="main" className="portal-main stack">
+      {prefix && <p className="notice">Demo workspace · Fictional data saved in this browser.</p>}
       <div><h1>Daily schedule</h1><p className="muted mt-1">{doctor} · {zone}</p></div>
       <div className="split rx-layout">
         <aside className="card stack-sm bg-subtle" aria-label="Daily schedule">

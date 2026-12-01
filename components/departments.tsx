@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useResource } from "@/lib/client";
 import { visitTime } from "@/lib/clinic";
 import type { Department } from "@/lib/types";
+import { useDemoPrefix } from "@/lib/workspace";
 import { Avatar, Button, Empty, Heading, Loading, Problem } from "./ui";
 
 const departmentIcons = {
@@ -19,6 +20,7 @@ const departmentIcons = {
 const order = ["family-medicine", "pediatrics", "dermatology", "cardiology", "orthopedics", "ent"];
 
 export function Departments({ zone }: { zone: string }) {
+  const prefix = useDemoPrefix();
   const resource = useResource<Department[]>("directory");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState("pediatrics");
@@ -59,7 +61,7 @@ export function Departments({ zone }: { zone: string }) {
               <p className="badge status-confirmed icon-line"><CalendarDays size={14} />{doctor.next ? `Next: ${visitTime(doctor.next, zone, "EEE, MMM d · h:mm a")}` : "No upcoming availability"}</p>
             </div>
             <footer className="mt-auto border-t border-line pt-3">
-              <Button asChild className="w-full"><Link href={`/portal/book/${doctor.id}`} aria-label={`View availability for ${doctor.name}`}>View availability <ChevronRight size={16} /></Link></Button>
+              <Button asChild className="w-full"><Link href={`${prefix}/portal/book/${doctor.id}`} aria-label={`View availability for ${doctor.name}`}>View availability <ChevronRight size={16} /></Link></Button>
             </footer>
           </article>)}
         </div>

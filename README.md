@@ -22,6 +22,10 @@ Use Node.js 22 or later and PostgreSQL. The included Docker Compose configuratio
 
 ## Try the demo
 
+On the Vercel site, choose **Try the demo** on the sign-in page or open `/demo`. The hosted demo uses the parent and clinician numbers below without requiring a database or SMS provider. Demo changes stay in the current browser. To issue a prescription for a demo booking, open the clinician sign-in in a second tab in the same browser so both tabs share the fictional visit.
+
+The local demo continues to use the seeded PostgreSQL database. The second parent is available in the local demo.
+
 Both accounts use code `123456`. Choose **US +1** when entering the number.
 
 | Role | Sign-in number |
@@ -50,7 +54,7 @@ PostgreSQL’s partial unique index reserves each doctor and start time for at m
 
 Set the project’s **Root Directory** to the repository root, where `package.json` and `vercel.json` live. The checked-in configuration uses the **Next.js** framework preset, runs `npm run build`, and lets Vercel detect the build output. In **Settings → Build and Deployment**, turn off any custom **Output Directory** override so the dashboard also uses the framework default.
 
-Set `DATABASE_URL` to a PostgreSQL database reachable from Vercel and apply the migrations with `npm run db:deploy` before using the deployed app. Configure the Twilio Verify variables above for SMS sign-in.
+For real clinic workflows, set `DATABASE_URL` to a PostgreSQL database reachable from Vercel and apply the migrations with `npm run db:deploy`. Configure the Twilio Verify variables above for SMS sign-in. The browser demo runs at `/demo`.
 
 ## Verify
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { demoPath } from "./demo";
 
 export class RequestError extends Error {
   constructor(public status: number, message: string, public retryAfter?: number) {
@@ -9,6 +10,11 @@ export class RequestError extends Error {
 }
 
 export async function api<T>(path: string, method = "GET", body?: unknown, signal?: AbortSignal): Promise<T> {
+  if (demoPath(window.location.pathname)) {
+    const { demoRequest } = await import("./demo-client");
+    signal?.throwIfAborted();
+    return demoRequest(path, method, body) as T;
+  }
   const response = await fetch(`/api/${path}`, {
     method, signal,
     headers: method === "GET" ? undefined : { "Content-Type": "application/json" },

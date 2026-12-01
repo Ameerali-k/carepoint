@@ -7,13 +7,17 @@ import { ArrowLeft, CheckCircle2, ShieldCheck, Smartphone } from "lucide-react";
 import Link from "next/link";
 import { z } from "zod";
 import { api, errorMessage, RequestError } from "@/lib/client";
+import { demoCode, demoPhones } from "@/lib/demo";
 import { type PhoneInput, phoneSchema, verifySchema } from "@/lib/schemas";
+import { useDemoPrefix } from "@/lib/workspace";
 import { Brand, Button, Problem } from "./ui";
 
 const otpOnly = verifySchema.pick({ code: true });
 const countries = [["US", "US +1"], ["IN", "IN +91"], ["CA", "CA +1"], ["GB", "UK +44"], ["AU", "AU +61"], ["AE", "UAE +971"], ["SG", "SG +65"]];
 
 export function SignIn({ demo, clinician }: { demo: boolean; clinician: boolean }) {
+  const prefix = useDemoPrefix();
+  const demoNumber = clinician ? "+1 202 555 0102" : "+1 202 555 0101";
   const [challenge, setChallenge] = useState<(PhoneInput & { e164: string }) | null>(null);
   const [remaining, setRemaining] = useState(0);
   const [cooldownWindow, setCooldownWindow] = useState<{ seconds: number }>();
@@ -49,7 +53,7 @@ export function SignIn({ demo, clinician }: { demo: boolean; clinician: boolean 
       setChallenge({ ...input, e164: response.phone });
       otpForm.reset();
       cooldown(response.resendAfter);
-      setAnnouncement("Verification code sent.");
+      setAnnouncement(demo ? "The demo code is ready." : "Verification code sent.");
     } catch (error) {
       if (error instanceof RequestError && error.retryAfter) cooldown(error.retryAfter);
       setError(errorMessage(error));
@@ -61,22 +65,22 @@ export function SignIn({ demo, clinician }: { demo: boolean; clinician: boolean 
     setError("");
     try {
       const { role } = await api<{ role: string }>("auth/verify", "POST", { ...challenge, code });
-      window.location.replace(window.location.origin + (role === "CLINICIAN" ? "/clinician" : "/portal/departments"));
+      window.location.replace(window.location.origin + prefix + (role === "CLINICIAN" ? "/clinician" : "/portal/departments"));
     } catch (error) {
       setError(errorMessage(error));
     }
   }
 
   return <div className="auth-shell">
-    <header className="auth-header"><Brand />
-      <Button asChild variant="outline"><Link href={clinician ? "/" : "/?workspace=clinician"}>{clinician ? "Patient portal" : "Clinician workspace"}</Link></Button>
+    <header className="auth-header"><Brand href={prefix || "/"} />
+      <Button asChild variant="outline"><Link href={clinician ? (prefix || "/") : `${prefix || "/"}?workspace=clinician`}>{clinician ? "Patient portal" : "Clinician workspace"}</Link></Button>
     </header>
     <main id="main" className={`auth-main ${challenge ? "auth-otp" : ""}`}>
       {!challenge && <section className="auth-intro">
         <h1>{clinician ? "CarePoint clinician workspace" : "One phone number for your whole family’s care."}</h1>
         <p className="muted">{clinician ? "Review your daily schedule and issue prescriptions for your patients." : "Book specialist visits, check live availability, and access prescriptions for yourself and your children in one place."}</p>
         {!clinician && <ul className="intro-checks">
-          <li><CheckCircle2 />Instant SMS verification</li>
+          <li><CheckCircle2 />{demo ? "Fictional phone and verification code" : "Instant SMS verification"}</li>
           <li><CheckCircle2 />One profile for you and your children</li>
         </ul>}
       </section>}
@@ -86,7 +90,7 @@ export function SignIn({ demo, clinician }: { demo: boolean; clinician: boolean 
             <ArrowLeft size={17} /> Change phone number
           </Button>
           <div className="icon-tile tone-blue"><Smartphone size={23} /></div>
-          <div><h1>Verify your number</h1><p className="muted mt-1">Enter the 6-digit code sent to {challenge.e164}.</p></div>
+          <div><h1>Verify your number</h1><p className="muted mt-1">{demo ? `Enter the demo code for ${challenge.e164}.` : `Enter the 6-digit code sent to ${challenge.e164}.`}</p></div>
           <form onSubmit={otpForm.handleSubmit(verify)} className="form-stack">
             <label htmlFor="otp">Verification code</label>
             <div className="otp-box">
@@ -104,10 +108,10 @@ export function SignIn({ demo, clinician }: { demo: boolean; clinician: boolean 
             setResending(false);
           }}>{remaining > 0 ? `Resend code in ${remaining}s` : resending ? "Sending…" : "Resend code"}</Button>
           <span className="sr-only" role="status">{announcement}</span>
-          {demo && <p className="notice">Local demo code <strong>123456</strong></p>}
+          {demo && <p className="notice">Demo code <strong>{demoCode}</strong></p>}
         </> : <>
           <div><h2 className="auth-title"><span className="hidden lg:inline">Sign in</span><span className="lg:hidden">Sign in with your phone</span></h2>
-            <p className="muted mt-1">Enter your mobile number to receive a 6-digit verification code.</p></div>
+            <p className="muted mt-1">{demo ? "Use the fictional phone number and code below." : "Enter your mobile number to receive a 6-digit verification code."}</p></div>
           <form onSubmit={phoneForm.handleSubmit(send)} className="form-stack">
             <label htmlFor="phone">Mobile number</label>
             <div className="phone-row">
@@ -120,13 +124,19 @@ export function SignIn({ demo, clinician }: { demo: boolean; clinician: boolean 
             <Button type="submit" disabled={phoneForm.formState.isSubmitting}>{phoneForm.formState.isSubmitting ? "Sending…" : "Send OTP"}</Button>
           </form>
           {demo ? <div className="notice">
-            <p><strong>Local demo</strong> · Use {clinician ? "+1 202 555 0102 for Dr. Emily Chen" : "+1 202 555 0101 for Maya Patel"}.</p>
+            <p><strong>{prefix ? "Hosted demo" : "Local demo"}</strong> · {demoNumber} · Code <strong>{demoCode}</strong></p>
+            {prefix && <p className="muted mt-1">Use fictional details. Demo changes are saved in this browser.</p>}
             <Button variant="ghost" className="demo-fill" onClick={() => {
               phoneForm.setValue("country", "US");
-              phoneForm.setValue("phone", clinician ? "2025550102" : "2025550101");
+              phoneForm.setValue("phone", demoPhones[clinician ? "CLINICIAN" : "PATIENT"]);
               phoneForm.setFocus("phone");
             }}>Use demo number</Button>
-          </div> : <p className="notice icon-line"><ShieldCheck size={18} /> Protected by one-time SMS passcodes.</p>}
+            {prefix && <Link className="ml-2 text-cobalt underline" href={clinician ? "/?workspace=clinician" : "/"}>SMS sign-in</Link>}
+          </div> : <div className="notice">
+            <p className="icon-line"><ShieldCheck size={18} /> Protected by one-time SMS passcodes.</p>
+            <p className="mt-2">Demo mobile <strong>{demoNumber}</strong> · OTP <strong>{demoCode}</strong></p>
+            <Button variant="ghost" className="demo-fill" asChild><Link href={clinician ? "/demo?workspace=clinician" : "/demo"}>Try the demo</Link></Button>
+          </div>}
         </>}
       </section>
     </main>

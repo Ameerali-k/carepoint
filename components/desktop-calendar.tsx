@@ -8,6 +8,7 @@ import luxonPlugin from "@fullcalendar/luxon3";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { dayKey, onDay as dateOnDay, shiftDay, visitTime } from "@/lib/clinic";
 import type { Visit } from "@/lib/types";
+import { useDemoPrefix } from "@/lib/workspace";
 import { Button } from "./ui";
 
 const plugins = [dayGridPlugin, timeGridPlugin, luxonPlugin];
@@ -15,6 +16,7 @@ const plugins = [dayGridPlugin, timeGridPlugin, luxonPlugin];
 export default function DesktopCalendar({ day, today, zone, visits, onDay, onVisit }: {
   day: string; today: string; zone: string; visits: Visit[]; onDay: (day: string) => void; onVisit: (visit: Visit) => void;
 }) {
+  const prefix = useDemoPrefix();
   const [mode, setMode] = useState<"timeGridWeek" | "dayGridMonth">("timeGridWeek");
   const calendar = useRef<FullCalendar>(null);
   const monday = shiftDay(day, -((dateOnDay(day, 720, zone).getDay() + 6) % 7), zone);
@@ -58,7 +60,7 @@ export default function DesktopCalendar({ day, today, zone, visits, onDay, onVis
       headerToolbar={false} dayMaxEvents={3} navLinks={false} displayEventEnd={false}
       events={visits.map((visit) => ({
         id: visit.id, title: visit.patient.name,
-        start: visit.startAt, end: visit.endAt, url: `/portal/appointments/${visit.id}`,
+        start: visit.startAt, end: visit.endAt, url: `${prefix}/portal/appointments/${visit.id}`,
         classNames: [`status-${visit.status.toLowerCase()}`],
         extendedProps: { status: visit.status, specialty: visit.doctor.specialty },
       }))}
