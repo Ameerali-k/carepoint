@@ -37,14 +37,14 @@ function seed(): State {
     { id: "demo-mia", name: "Mia Patel", birthDate: "2021-04-22", relationship: "DAUGHTER" },
   ];
   const previous = shiftDay(dayKey(Date.now(), zone), -7, zone);
-  const issuedAt = onDay(previous, 630, zone).toISOString();
+  const issuedAt = new Date(onDay(previous, 630, zone).getTime()).toISOString();
   const prescription = {
     id: "demo-issued", visitId: "demo-visit", issuedAt, version: 0, notes: "Fictional visit record.",
     medicines: [{ name: "Demo Medicine A", strength: "Sample strength", dose: "Sample dose", frequency: "Sample frequency", duration: "Sample duration", instructions: "Fictional example." }],
   };
   const visit: Visit = {
     id: "demo-visit", version: 0, doctor: doctors[0], patient: profiles[1], status: "COMPLETED",
-    startAt: onDay(previous, 600, zone).toISOString(), endAt: issuedAt,
+    startAt: new Date(onDay(previous, 600, zone).getTime()).toISOString(), endAt: issuedAt,
     prescription: { id: prescription.id, issuedAt },
   };
   return { profiles, archived: [], visits: [visit], prescriptions: [prescription] };
@@ -97,7 +97,7 @@ function slots(data: State, doctorId: string, day: string, now: number): Slot[] 
   if (!validDay(day) || day < today || day > shiftDay(today, 60, zone)) return [];
   const taken = new Set(data.visits.filter((visit) => visit.doctor.id === doctorId && visit.status !== "CANCELLED").map((visit) => visit.startAt));
   return [540, 570, 600, 630, 780, 810, 840, 870, 1020, 1050, 1080].flatMap((minute) => {
-    const start = onDay(day, minute, zone);
+    const start = new Date(onDay(day, minute, zone).getTime());
     const startAt = start.toISOString();
     return start.getTime() <= now || taken.has(startAt) ? [] :
       [{ minute, startAt, endAt: new Date(start.getTime() + slotMinutes * 60_000).toISOString() }];
