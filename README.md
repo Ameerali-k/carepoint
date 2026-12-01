@@ -46,6 +46,12 @@ Both accounts use code `123456`. Choose **US +1** when entering the number.
 
 PostgreSQL’s partial unique index reserves each doctor and start time for at most one active visit. Rescheduling validates availability and updates the original visit in the same transaction. The patient detail and PDF endpoints use the same prescription ownership check.
 
+## Deploy on Vercel
+
+Set the project’s **Root Directory** to the repository root, where `package.json` and `vercel.json` live. The checked-in configuration uses the **Next.js** framework preset, runs `npm run build`, and lets Vercel detect the build output. In **Settings → Build and Deployment**, turn off any custom **Output Directory** override so the dashboard also uses the framework default.
+
+Set `DATABASE_URL` to a PostgreSQL database reachable from Vercel and apply the migrations with `npm run db:deploy` before using the deployed app. Configure the Twilio Verify variables above for SMS sign-in.
+
 ## Verify
 
 ```sh
