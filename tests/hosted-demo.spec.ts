@@ -11,7 +11,7 @@ async function signIn(page: Page, clinician = false) {
   await expect(page.getByText("123456", { exact: true })).toBeVisible();
   await page.getByLabel("Verification code").fill("000000");
   await page.getByRole("button", { name: "Verify code" }).click();
-  await expect(page.getByRole("alert")).toContainText("incorrect");
+  await expect(page.getByRole("alert").filter({ hasText: "incorrect" })).toBeVisible();
   await page.getByLabel("Verification code").fill("123456");
   await page.getByRole("button", { name: "Verify code" }).click();
   await expect(page).toHaveURL(clinician ? /\/demo\/clinician$/ : /\/demo\/portal\/departments$/);
